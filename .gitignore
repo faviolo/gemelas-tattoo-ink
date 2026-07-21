@@ -1,0 +1,14 @@
+# dependencias
+node_modules/
+
+# herramientas locales / temporales
+temporary screenshots/
+.vercel/
+*.log
+
+# respaldos de imágenes originales (no se sirven en la web)
+assets/originales/
+
+# sistema
+.DS_Store
+Thumbs.db

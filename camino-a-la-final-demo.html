@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camino a la Final · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#07120C;      /* fondo estadio de noche */
+    --cesped:#0E3B24;     /* verde césped profundo */
+    --cal:#F2F5EF;        /* blanco cal de las líneas */
+    --oro:#E8B23A;        /* oro del trofeo */
+    --fuego:#FF3D5A;      /* acento vivo */
+    --linea:rgba(242,245,239,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--noche);
+    color:var(--cal);
+    font-family:'Archivo',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--oro);color:var(--noche)}
+
+  /* ---------- fondo: luces de estadio ---------- */
+  .luces{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% -5%, rgba(232,178,58,.13), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% -5%, rgba(242,245,239,.09), transparent 60%),
+      radial-gradient(ellipse 120% 60% at 50% 110%, rgba(14,59,36,.85), transparent 70%);
+  }
+  .grano{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  }
+  main{position:relative;z-index:2}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:24px 20px 80px;position:relative;
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--oro);font-weight:600;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--oro)}
+  h1{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(56px,17vw,150px);
+    line-height:.92;text-transform:uppercase;
+    letter-spacing:.01em;
+  }
+  h1 .linea-t{display:block;overflow:hidden}
+  h1 .linea-t span{display:inline-block}
+  h1 .dorado{color:var(--oro)}
+  .hero-sub{
+    margin-top:26px;max-width:420px;
+    color:rgba(242,245,239,.72);font-size:15px;line-height:1.6;
+  }
+  .cuenta{
+    margin-top:40px;display:flex;gap:28px;align-items:baseline;flex-wrap:wrap;
+  }
+  .cuenta .num{
+    font-family:'Anton',sans-serif;font-size:clamp(44px,12vw,88px);
+    color:var(--cal);line-height:1;
+  }
+  .cuenta .lbl{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(242,245,239,.5);margin-top:6px}
+  .cuenta .sep{font-family:'Anton',sans-serif;font-size:clamp(30px,8vw,60px);color:var(--oro);opacity:.5}
+  .scroll-hint{
+    position:absolute;bottom:26px;left:20px;
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:rgba(242,245,239,.45);display:flex;align-items:center;gap:12px;
+  }
+  .scroll-hint .bolita{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--oro);
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+    overflow:hidden;white-space:nowrap;padding:14px 0;
+    background:rgba(14,59,36,.25);backdrop-filter:blur(4px);
+  }
+  .ticker-track{display:inline-flex;gap:48px;will-change:transform}
+  .ticker span{
+    font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(242,245,239,.75);font-weight:500;
+  }
+  .ticker b{color:var(--oro);font-weight:800}
+
+  /* ---------- el camino (SVG path) ---------- */
+  .camino{padding:90px 20px 40px;position:relative;max-width:640px;margin:0 auto}
+  .titulo-seccion{
+    font-family:'Anton',sans-serif;font-size:clamp(36px,9vw,64px);
+    text-transform:uppercase;line-height:1;margin-bottom:8px;
+  }
+  .titulo-seccion em{font-style:normal;color:var(--oro)}
+  .sub-seccion{color:rgba(242,245,239,.55);font-size:14px;margin-bottom:60px}
+
+  .ruta-wrap{position:relative}
+  .ruta-svg{
+    position:absolute;left:14px;top:0;height:100%;width:4px;overflow:visible;
+  }
+  .ruta-svg path{
+    stroke:var(--oro);stroke-width:3;fill:none;stroke-linecap:round;
+    filter:drop-shadow(0 0 6px rgba(232,178,58,.55));
+  }
+  .fase{margin-bottom:70px;padding-left:52px;position:relative}
+  .fase-tag{
+    position:absolute;left:0;top:4px;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--noche);border:2px solid var(--oro);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--oro);font-weight:800;
+    box-shadow:0 0 12px rgba(232,178,58,.35);
+  }
+  .fase h3{
+    font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.06em;
+    text-transform:uppercase;margin-bottom:4px;
+  }
+  .fase .fecha{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,245,239,.45);margin-bottom:20px}
+
+  /* ---------- tarjetas de partido ---------- */
+  .partido{
+    background:linear-gradient(135deg, rgba(14,59,36,.55), rgba(7,18,12,.9));
+    border:1px solid var(--linea);border-radius:14px;
+    padding:18px 18px 16px;margin-bottom:14px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s;
+    position:relative;overflow:hidden;
+  }
+  .partido::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg, transparent 30%, rgba(232,178,58,.08) 50%, transparent 70%);
+    transform:translateX(-120%);transition:transform .8s ease;
+  }
+  .partido:hover{transform:translateY(-4px);border-color:rgba(232,178,58,.5);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .partido:hover::after{transform:translateX(120%)}
+  .fila-equipos{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .equipo{display:flex;align-items:center;gap:10px;min-width:0}
+  .equipo .bandera{font-size:26px;line-height:1}
+  .equipo .nombre{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .marcador{
+    font-family:'Anton',sans-serif;font-size:32px;letter-spacing:.05em;
+    display:flex;gap:10px;align-items:center;color:var(--cal);
+  }
+  .marcador .gol{min-width:22px;text-align:center}
+  .marcador .guion{color:rgba(242,245,239,.35);font-size:22px}
+  .ganador .nombre{color:var(--oro)}
+  .estado{
+    margin-top:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(242,245,239,.45);display:flex;justify-content:space-between;align-items:center;
+  }
+  .estado .pill{
+    background:rgba(232,178,58,.12);color:var(--oro);
+    padding:4px 10px;border-radius:100px;letter-spacing:.15em;font-weight:600;
+  }
+  .estado .pill.vivo{background:rgba(255,61,90,.14);color:var(--fuego)}
+
+  /* barras de probabilidad */
+  .probs{margin-top:14px}
+  .prob-fila{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .prob-fila .quien{font-size:11px;letter-spacing:.14em;text-transform:uppercase;width:64px;color:rgba(242,245,239,.6);flex-shrink:0}
+  .prob-barra{flex:1;height:7px;background:rgba(242,245,239,.08);border-radius:100px;overflow:hidden}
+  .prob-fill{height:100%;width:0;border-radius:100px;background:var(--oro)}
+  .prob-fill.rojo{background:var(--fuego)}
+  .prob-fill.gris{background:rgba(242,245,239,.35)}
+  .prob-fila .pct{font-size:12px;font-weight:800;width:44px;text-align:right;color:var(--cal)}
+
+  /* ---------- final / trofeo ---------- */
+  .gran-final{
+    text-align:center;padding:110px 20px 130px;position:relative;
+  }
+  .trofeo{
+    font-size:clamp(70px,20vw,130px);display:inline-block;
+    filter:drop-shadow(0 0 30px rgba(232,178,58,.5));
+  }
+  .gran-final h2{
+    font-family:'Anton',sans-serif;font-size:clamp(44px,13vw,110px);
+    text-transform:uppercase;line-height:.95;margin-top:18px;
+  }
+  .gran-final h2 .dorado{color:var(--oro)}
+  .gran-final .dato{
+    margin-top:22px;font-size:13px;letter-spacing:.25em;text-transform:uppercase;
+    color:rgba(242,245,239,.55);
+  }
+  .halo{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    width:min(70vw,420px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, rgba(232,178,58,.22), transparent 65%);
+    pointer-events:none;z-index:-1;
+  }
+  footer{
+    border-top:1px solid var(--linea);padding:26px 20px;text-align:center;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,245,239,.35);
+  }
+  footer b{color:var(--oro)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="luces"></div>
+<div class="grano"></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Mundial 2026 · Estados Unidos · México · Canadá</div>
+    <h1>
+      <span class="linea-t"><span>Camino</span></span>
+      <span class="linea-t"><span>a la</span></span>
+      <span class="linea-t"><span class="dorado">Final</span></span>
+    </h1>
+    <p class="hero-sub">Cuatro selecciones siguen vivas. Dos semifinales. Un solo trofeo esperando en el MetLife el 19 de julio.</p>
+    <div class="cuenta">
+      <div><div class="num" id="dias">0</div><div class="lbl">Días</div></div>
+      <div class="sep">:</div>
+      <div><div class="num" id="horas">0</div><div class="lbl">Horas</div></div>
+      <div class="sep">:</div>
+      <div><div class="num" id="mins">0</div><div class="lbl">Min</div></div>
+    </div>
+    <div class="scroll-hint"><span class="bolita"></span> Baja para ver el camino</div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Cuartos · <b>ESP 2–1 BEL</b></span>
+      <span>Cuartos · <b>ENG 2–1 NOR</b></span>
+      <span>Cuartos · <b>ARG 3–1 SUI</b></span>
+      <span>Cuartos · <b>FRA 2–0 MAR</b></span>
+      <span>Semifinal · <b>FRA vs ESP</b> · 14 Jul</span>
+      <span>Semifinal · <b>ENG vs ARG</b> · 15 Jul</span>
+      <span>La Gran Final · <b>19 Jul · MetLife</b></span>
+    </div>
+  </div>
+
+  <!-- EL CAMINO -->
+  <section class="camino">
+    <h2 class="titulo-seccion">El <em>Camino</em></h2>
+    <p class="sub-seccion">Cada línea de cal nos acerca al trofeo.</p>
+
+    <div class="ruta-wrap" id="rutaWrap">
+      <svg class="ruta-svg" preserveAspectRatio="none" viewBox="0 0 4 1000">
+        <path id="rutaPath" d="M 2 0 L 2 1000" />
+      </svg>
+
+      <!-- CUARTOS -->
+      <div class="fase" data-fase>
+        <div class="fase-tag">4</div>
+        <h3>Cuartos de final</h3>
+        <div class="fecha">5 – 7 de julio</div>
+
+        <div class="partido" data-partido>
+          <div class="fila-equipos">
+            <div class="equipo ganador"><span class="bandera">🇪🇸</span><span class="nombre">España</span></div>
+            <div class="marcador"><span class="gol" data-count="2">0</span><span class="guion">–</span><span class="gol" data-count="1">0</span></div>
+            <div class="equipo"><span class="nombre">Bélgica</span><span class="bandera">🇧🇪</span></div>
+          </div>
+          <div class="estado"><span>Miami · Hard Rock</span><span class="pill">Final</span></div>
+        </div>
+
+        <div class="partido" data-partido>
+          <div class="fila-equipos">
+            <div class="equipo ganador"><span class="bandera">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="nombre">Inglaterra</span></div>
+            <div class="marcador"><span class="gol" data-count="2">0</span><span class="guion">–</span><span class="gol" data-count="1">0</span></div>
+            <div class="equipo"><span class="nombre">Noruega</span><span class="bandera">🇳🇴</span></div>
+          </div>
+          <div class="estado"><span>Los Ángeles · SoFi</span><span class="pill">Final</span></div>
+        </div>
+
+        <div class="partido" data-partido>
+          <div class="fila-equipos">
+            <div class="equipo ganador"><span class="bandera">🇦🇷</span><span class="nombre">Argentina</span></div>
+            <div class="marcador"><span class="gol" data-count="3">0</span><span class="guion">–</span><span class="gol" data-count="1">0</span></div>
+            <div class="equipo"><span class="nombre">Suiza</span><span class="bandera">🇨🇭</span></div>
+          </div>
+          <div class="estado"><span>Dallas · AT&amp;T Stadium</span><span class="pill">Final</span></div>
+        </div>
+
+        <div class="partido" data-partido>
+          <div class="fila-equipos">
+            <div class="equipo ganador"><span class="bandera">🇫🇷</span><span class="nombre">Francia</span></div>
+            <div class="marcador"><span class="gol" data-count="2">0</span><span class="guion">–</span><span class="gol" data-count="0">0</span></div>
+            <div class="equipo"><span class="nombre">Marruecos</span><span class="bandera">🇲🇦</span></div>
+          </div>
+          <div class="estado"><span>Kansas City · Arrowhead</span><span class="pill">Final</span></div>
+        </div>
+      </div>
+
+      <!-- SEMIS -->
+      <div class="fase" data-fase>
+        <div class="fase-tag">2</div>
+        <h3>Semifinales</h3>
+        <div class="fecha">14 – 15 de julio</div>
+
+        <div class="partido" data-partido>
+          <div class="fila-equipos">
+            <div class="equipo"><span class="bandera">🇫🇷</span><span class="nombre">Francia</span></div>
+            <div class="marcador" style="font-size:20px;color:var(--oro)">VS</div>
+            <div class="equipo"><span class="nombre">España</span><span class="bandera">🇪🇸</span></div>
+          </div>
+          <div class="probs">
+            <div class="prob-fila"><span class="quien">Francia</span><div class="prob-barra"><div class="prob-fill" data-prob="40.9"></div></div><span class="pct" data-pct="40.9">0%</span></div>
+            <div class="prob-fila"><span class="quien">España</span><div class="prob-barra"><div class="prob-fill rojo" data-prob="29.8"></div></div><span class="pct" data-pct="29.8">0%</span></div>
+            <div class="prob-fila"><span class="quien">Empate</span><div class="prob-barra"><div class="prob-fill gris" data-prob="29.3"></div></div><span class="pct" data-pct="29.3">0%</span></div>
+          </div>
+          <div class="estado"><span>Martes 14 · 2:00 PM CT</span><span class="pill vivo">Próximo</span></div>
+        </div>
+
+        <div class="partido" data-partido>
+          <div class="fila-equipos">
+            <div class="equipo"><span class="bandera">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="nombre">Inglaterra</span></div>
+            <div class="marcador" style="font-size:20px;color:var(--oro)">VS</div>
+            <div class="equipo"><span class="nombre">Argentina</span><span class="bandera">🇦🇷</span></div>
+          </div>
+          <div class="probs">
+            <div class="prob-fila"><span class="quien">Inglat.</span><div class="prob-barra"><div class="prob-fill" data-prob="37.3"></div></div><span class="pct" data-pct="37.3">0%</span></div>
+            <div class="prob-fila"><span class="quien">Argent.</span><div class="prob-barra"><div class="prob-fill rojo" data-prob="32.1"></div></div><span class="pct" data-pct="32.1">0%</span></div>
+            <div class="prob-fila"><span class="quien">Empate</span><div class="prob-barra"><div class="prob-fill gris" data-prob="30.6"></div></div><span class="pct" data-pct="30.6">0%</span></div>
+          </div>
+          <div class="estado"><span>Miércoles 15 · 2:00 PM CT</span><span class="pill vivo">Próximo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA GRAN FINAL -->
+  <section class="gran-final">
+    <div class="halo" id="halo"></div>
+    <div class="trofeo" id="trofeo">🏆</div>
+    <h2><span>La Gran</span> <span class="dorado">Final</span></h2>
+    <p class="dato">19 de julio · MetLife Stadium · Nueva Jersey</p>
+  </section>
+
+  <footer>Demo animado · <b>ATM Solution Group</b> · GSAP + ScrollTrigger</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- cuenta regresiva a la final (19 jul 2026, 19:00 UTC) ---- */
+function cuenta(){
+  const fin = new Date('2026-07-19T19:00:00Z') - new Date();
+  const d = Math.max(0, Math.floor(fin/864e5));
+  const h = Math.max(0, Math.floor(fin/36e5) % 24);
+  const m = Math.max(0, Math.floor(fin/6e4) % 60);
+  document.getElementById('dias').textContent = d;
+  document.getElementById('horas').textContent = h;
+  document.getElementById('mins').textContent = m;
+}
+cuenta(); setInterval(cuenta, 30000);
+
+if(!reduce){
+  /* ---- 1. secuencia de carga del hero ---- */
+  gsap.timeline({defaults:{ease:'power4.out'}})
+    .from('.eyebrow',{y:20,opacity:0,duration:.7})
+    .from('h1 .linea-t span',{yPercent:110,duration:1,stagger:.12},'-=.3')
+    .from('.hero-sub',{y:24,opacity:0,duration:.8},'-=.5')
+    .from('.cuenta > *',{y:30,opacity:0,duration:.7,stagger:.08},'-=.5')
+    .from('.scroll-hint',{opacity:0,duration:.6},'-=.2');
+
+  gsap.to('.scroll-hint .bolita',{y:6,repeat:-1,yoyo:true,duration:.6,ease:'sine.inOut'});
+
+  /* ---- 2. ticker infinito ---- */
+  const track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+  gsap.to(track,{xPercent:-50,repeat:-1,duration:26,ease:'none'});
+
+  /* ---- 3. el camino: línea que se dibuja con el scroll (firma) ---- */
+  const wrap = document.getElementById('rutaWrap');
+  const path = document.getElementById('rutaPath');
+  const len = path.getTotalLength();
+  path.style.strokeDasharray = len;
+  path.style.strokeDashoffset = len;
+  gsap.to(path,{
+    strokeDashoffset:0,
+    ease:'none',
+    scrollTrigger:{trigger:wrap,start:'top 75%',end:'bottom 60%',scrub:.6}
+  });
+
+  /* ---- 4. tarjetas que aparecen ---- */
+  gsap.utils.toArray('[data-partido]').forEach(card=>{
+    gsap.from(card,{
+      y:46,opacity:0,duration:.8,ease:'power3.out',
+      scrollTrigger:{trigger:card,start:'top 88%'}
+    });
+  });
+  gsap.utils.toArray('.fase-tag').forEach(tag=>{
+    gsap.from(tag,{scale:0,duration:.5,ease:'back.out(2.5)',
+      scrollTrigger:{trigger:tag,start:'top 85%'}});
+  });
+
+  /* ---- 5. marcadores que cuentan ---- */
+  gsap.utils.toArray('[data-count]').forEach(el=>{
+    const val = +el.dataset.count;
+    gsap.fromTo(el,{textContent:0},{
+      textContent:val,duration:1,snap:{textContent:1},ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 85%'}
+    });
+  });
+
+  /* ---- 6. barras de probabilidad ---- */
+  gsap.utils.toArray('[data-prob]').forEach(bar=>{
+    gsap.to(bar,{width:bar.dataset.prob+'%',duration:1.1,ease:'power3.out',
+      scrollTrigger:{trigger:bar,start:'top 90%'}});
+  });
+  gsap.utils.toArray('[data-pct]').forEach(el=>{
+    const val = +el.dataset.pct;
+    gsap.fromTo(el,{textContent:0},{
+      textContent:val,duration:1.1,ease:'power3.out',
+      snap:{textContent:0.1},
+      onUpdate(){ el.textContent = (+el.textContent).toFixed(1)+'%'; },
+      scrollTrigger:{trigger:el,start:'top 90%'}
+    });
+  });
+
+  /* ---- 7. la gran final: trofeo con entrada épica ---- */
+  gsap.from('#trofeo',{scale:.3,opacity:0,rotate:-15,duration:1.1,ease:'elastic.out(1,.5)',
+    scrollTrigger:{trigger:'.gran-final',start:'top 70%'}});
+  gsap.from('.gran-final h2 span',{y:60,opacity:0,stagger:.15,duration:.9,ease:'power4.out',
+    scrollTrigger:{trigger:'.gran-final',start:'top 65%'}});
+  gsap.to('#halo',{scale:1.25,opacity:.7,repeat:-1,yoyo:true,duration:2.4,ease:'sine.inOut'});
+  gsap.to('#trofeo',{y:-10,repeat:-1,yoyo:true,duration:1.8,ease:'sine.inOut'});
+
+  /* ---- 8. parallax sutil en las luces ---- */
+  gsap.to('.luces',{yPercent:8,ease:'none',
+    scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:1}});
+}else{
+  /* sin animaciones: mostrar valores finales */
+  document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count);
+  document.querySelectorAll('[data-prob]').forEach(el=>el.style.width=el.dataset.prob+'%');
+  document.querySelectorAll('[data-pct]').forEach(el=>el.textContent=el.dataset.pct+'%');
+  document.getElementById('rutaPath').style.strokeDasharray='none';
+}
+</script>
+</body>
+</html>

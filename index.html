@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemelas Tattoo Ink · Estudio de tatuajes & piercings</title>
+<meta name="description" content="Gemelas Tattoo Ink — estudio de tatuajes y piercings en USA. Especialistas en cover up y realismo a color. Reserva tu cita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- Paleta de marca (editar aquí para re-pintar) ---- */
+    --negro:#0A0908;        /* fondo base */
+    --carbon:#131110;       /* superficie elevada */
+    --humo:#1C1917;         /* superficie flotante */
+    --hueso:#F0EBE2;        /* texto principal (crema cálido) */
+    --hueso-2:rgba(240,235,226,.62);
+    --hueso-3:rgba(240,235,226,.40);
+    --oro:#D8AC58;          /* acento — oro del logo */
+    --oro-claro:#EBCB7E;
+    --oro-hover:#E8C46B;
+    --linea:rgba(240,235,226,.12);
+    --linea-2:rgba(240,235,226,.07);
+    /* sombras con tinte dorado, en capas */
+    --sombra-sm:0 1px 2px rgba(0,0,0,.55), 0 4px 14px rgba(216,172,88,.06);
+    --sombra-md:0 4px 12px rgba(0,0,0,.6), 0 18px 44px rgba(216,172,88,.10);
+    --sombra-lg:0 8px 24px rgba(0,0,0,.65), 0 30px 80px rgba(216,172,88,.14);
+    --paso:clamp(72px,10vw,132px); /* ritmo vertical de secciones */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--negro);
+    color:var(--hueso);
+    font-family:'Archivo',system-ui,sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--oro);color:var(--negro)}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:16px}
+
+  /* ---------- fondo global: gradientes + grano ---------- */
+  .fondo{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 42% at 14% -8%, rgba(216,172,88,.16), transparent 62%),
+      radial-gradient(ellipse 50% 45% at 90% 2%, rgba(216,172,88,.07), transparent 60%),
+      radial-gradient(ellipse 120% 70% at 50% 118%, rgba(28,25,23,.9), transparent 72%);
+  }
+  .grano{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .envoltura{position:relative;z-index:2}
+  .contenedor{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- tipografía utilitaria ---------- */
+  .display{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:400}
+  .eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--oro);
+    font-weight:600;display:inline-flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:30px;height:1px;background:var(--oro)}
+  .eyebrow.centro{justify-content:center}
+  .eyebrow .ix{font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;
+    color:var(--oro-claro)}
+  .titulo-sec{font-family:'Anton',sans-serif;text-transform:uppercase;
+    font-size:clamp(34px,6vw,64px);line-height:.98;letter-spacing:-.01em;margin-top:18px}
+  .intro{color:var(--hueso-2);max-width:52ch;margin-top:18px;font-size:16px}
+
+  /* ---------- botones ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;
+    font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), background-color .25s ease, box-shadow .25s ease, color .25s ease, border-color .25s ease;
+    will-change:transform}
+  .btn:focus-visible{outline:2px solid var(--oro-claro);outline-offset:3px}
+  .btn-primario{background:var(--oro);color:#150F04;box-shadow:var(--sombra-md)}
+  .btn-primario:hover{background:var(--oro-hover);transform:translateY(-2px);box-shadow:var(--sombra-lg)}
+  .btn-primario:active{transform:translateY(0)}
+  .btn-fantasma{border:1px solid var(--linea);color:var(--hueso)}
+  .btn-fantasma:hover{border-color:var(--oro);color:var(--oro-claro);transform:translateY(-2px)}
+  .btn-fantasma:active{transform:translateY(0)}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+    border-bottom:1px solid transparent}
+  header.nav.desplazado{background:rgba(10,9,8,.82);backdrop-filter:blur(14px);border-bottom-color:var(--linea)}
+  .nav-fila{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .marca{display:flex;align-items:center;gap:11px;font-family:'Anton',sans-serif;
+    text-transform:uppercase;font-size:19px;letter-spacing:.05em}
+  .marca .glifo{width:32px;height:32px;flex:none}
+  .marca .glifo path,.marca .glifo circle{transition:fill .3s ease}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--hueso-2);
+    position:relative;padding:4px 0;transition:color .2s ease}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--oro);
+    transition:width .28s ease}
+  .nav-links a:hover{color:var(--hueso)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:16px}
+  .ig-icono{width:22px;height:22px;color:var(--hueso-2);transition:color .2s ease, transform .2s ease}
+  .ig-icono:hover{color:var(--oro);transform:translateY(-1px)}
+  .hamburguesa{display:none;width:42px;height:42px;border:1px solid var(--linea);border-radius:2px;
+    align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .hamburguesa span{width:18px;height:2px;background:var(--hueso);transition:transform .3s ease, opacity .3s ease}
+  .hamburguesa.activo span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburguesa.activo span:nth-child(2){opacity:0}
+  .hamburguesa.activo span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  .menu-movil{position:fixed;inset:70px 0 auto 0;z-index:49;background:rgba(10,9,8,.97);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--linea);
+    transform:translateY(-140%);transition:transform .4s cubic-bezier(.22,1,.36,1);padding:14px 22px 26px}
+  .menu-movil.abierto{transform:translateY(0)}
+  .menu-movil a{display:block;padding:15px 0;font-family:'Anton',sans-serif;text-transform:uppercase;
+    font-size:24px;border-bottom:1px solid var(--linea-2);color:var(--hueso)}
+  .menu-movil a:last-of-type{border-bottom:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+    padding:130px 0 var(--paso)}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 26%}
+  .hero-bg .tinte{position:absolute;inset:0;background:var(--oro);mix-blend-mode:overlay;opacity:.08}
+  .hero-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to top, var(--negro) 3%, rgba(10,9,8,.5) 42%, rgba(10,9,8,.26) 100%),
+      linear-gradient(to right, rgba(10,9,8,.92) 0%, rgba(10,9,8,.5) 46%, rgba(10,9,8,.04) 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%}
+  .hero-copy{max-width:680px}
+  h1.hero-titulo{font-family:'Anton',sans-serif;text-transform:uppercase;
+    font-size:clamp(50px,9.5vw,124px);line-height:.88;letter-spacing:-.01em;margin-top:20px;
+    text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  h1.hero-titulo .linea{display:block;overflow:hidden}
+  h1.hero-titulo .linea > span{display:inline-block}
+  h1.hero-titulo .oro{color:var(--oro)}
+  .hero-sub{margin-top:24px;max-width:46ch;color:var(--hueso-2);font-size:16.5px}
+  .hero-acciones{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{margin-top:44px;display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:22px}
+  .hero-meta .num{font-family:'Anton',sans-serif;font-size:34px;line-height:1;color:var(--hueso)}
+  .hero-meta .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--hueso-3);margin-top:6px}
+
+  /* ---------- TICKER ---------- */
+  .ticker{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+    overflow:hidden;white-space:nowrap;padding:16px 0;background:rgba(216,172,88,.04);position:relative;z-index:2}
+  .ticker-track{display:inline-flex;gap:44px;will-change:transform}
+  .ticker span{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:17px;letter-spacing:.06em;
+    color:var(--hueso-2);display:inline-flex;align-items:center;gap:44px}
+  .ticker span::after{content:"✦";color:var(--oro);font-size:13px}
+
+  /* ---------- secciones base ---------- */
+  section{padding:var(--paso) 0;position:relative}
+  .sec-cab{max-width:640px}
+  .sec-cab.centro{margin:0 auto;text-align:center}
+
+  /* ---------- ESTUDIO / GEMELAS ---------- */
+  .estudio-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+  .estudio-txt p{color:var(--hueso-2);margin-top:16px}
+  .estudio-firma{margin-top:26px;font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:26px;color:var(--oro)}
+
+  /* ---------- GALERÍA ---------- */
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+  .gitem{position:relative;overflow:hidden;border-radius:3px;background:var(--carbon);aspect-ratio:3/4}
+  .gitem img{width:100%;height:100%;object-fit:cover;
+    transition:transform .6s cubic-bezier(.22,1,.36,1), filter .4s ease}
+  .gitem::after{content:"";position:absolute;inset:0;background:var(--oro);mix-blend-mode:overlay;
+    opacity:0;transition:opacity .4s ease}
+  .gitem:hover img{transform:scale(1.06);filter:contrast(1.08)}
+  .gitem:hover::after{opacity:.18}
+
+  /* ---------- ANTES / DESPUÉS ---------- */
+  .cover{background:var(--carbon);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .comparador-wrap{margin-top:48px;max-width:900px;margin-left:auto;margin-right:auto}
+  .comparador{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;
+    box-shadow:var(--sombra-lg);user-select:none;touch-action:pan-y;cursor:ew-resize;background:#000}
+  .comparador img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+    filter:url(#nitidez) contrast(1.06) saturate(1.12) brightness(1.02)}
+  .cmp-despues{z-index:1}
+  .cmp-antes{z-index:2;clip-path:inset(0 50% 0 0)}
+  .cmp-etq{position:absolute;top:14px;z-index:3;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    font-weight:600;padding:7px 12px;border-radius:2px;background:rgba(10,9,8,.72);backdrop-filter:blur(4px)}
+  .cmp-etq.a{left:14px;color:var(--hueso)}
+  .cmp-etq.b{right:14px;color:var(--oro)}
+  .cmp-tirador{position:absolute;top:0;bottom:0;z-index:4;width:3px;background:var(--hueso);
+    left:50%;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+  .cmp-agarre{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;background:var(--oro);color:var(--negro);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--sombra-md);
+    transition:transform .2s ease}
+  .comparador:focus-visible{outline:2px solid var(--oro-claro);outline-offset:4px}
+  .comparador:focus-visible .cmp-agarre,.cmp-agarre:hover{transform:translate(-50%,-50%) scale(1.08)}
+  .cmp-agarre svg{width:22px;height:22px}
+  .cmp-pista{margin-top:16px;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--hueso-3)}
+
+  /* ---------- SERVICIOS ---------- */
+  .servicios{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:52px}
+  .serv{display:flex;gap:20px;padding:26px;background:var(--carbon);border:1px solid var(--linea);
+    border-radius:3px;transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease}
+  .serv:hover{transform:translateY(-3px);border-color:var(--oro);box-shadow:var(--sombra-md)}
+  .serv .n{font-family:'Anton',sans-serif;font-size:26px;color:var(--oro);line-height:1;flex:none;width:52px}
+  .serv h3{font-size:19px;font-weight:700;letter-spacing:.01em}
+  .serv p{color:var(--hueso-2);font-size:14.5px;margin-top:7px}
+
+  /* ---------- RESERVAS ---------- */
+  .reservas{background:linear-gradient(180deg,var(--negro),var(--carbon))}
+  .reserva-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;margin-top:52px;align-items:start}
+  .panel{background:var(--carbon);border:1px solid var(--linea);border-radius:4px;padding:30px;box-shadow:var(--sombra-md)}
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--hueso-2);margin-bottom:8px}
+  .campo input,.campo select,.campo textarea{width:100%;padding:13px 14px;background:var(--negro);
+    color:var(--hueso);border:1px solid var(--linea);border-radius:2px;
+    transition:border-color .2s ease, box-shadow .2s ease}
+  .campo input::placeholder,.campo textarea::placeholder{color:var(--hueso-3)}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--oro);
+    box-shadow:0 0 0 3px rgba(216,172,88,.16)}
+  .campo select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23F0EBE2' stroke-width='2'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  .fila-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* dropzone */
+  .dropzone{border:1.5px dashed var(--linea);border-radius:3px;padding:26px;text-align:center;
+    color:var(--hueso-2);transition:border-color .25s ease, background-color .25s ease;cursor:pointer}
+  .dropzone:hover,.dropzone.over{border-color:var(--oro);background:rgba(216,172,88,.05)}
+  .dropzone svg{width:26px;height:26px;color:var(--hueso-3);margin:0 auto 10px}
+  .dropzone .fuerte{color:var(--hueso);font-weight:600}
+  .dropzone.lleno{border-color:var(--oro);border-style:solid;background:rgba(216,172,88,.06)}
+  .dropzone.lleno svg{color:var(--oro)}
+
+  /* calendario */
+  .cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .cal-cab .mes{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:20px;letter-spacing:.02em}
+  .cal-nav{width:36px;height:36px;border:1px solid var(--linea);border-radius:2px;display:flex;
+    align-items:center;justify-content:center;transition:border-color .2s ease, background-color .2s ease}
+  .cal-nav:hover{border-color:var(--oro);background:var(--humo)}
+  .cal-nav:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+  .cal-nav svg{width:16px;height:16px}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+  .cal-dow span{text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hueso-3)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dia{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:14px;
+    border-radius:2px;border:1px solid transparent;transition:background-color .18s ease, color .18s ease, border-color .18s ease, transform .15s ease}
+  .dia.vacio{visibility:hidden}
+  .dia.libre{background:var(--negro);border-color:var(--linea)}
+  .dia.libre:hover{border-color:var(--oro);transform:translateY(-1px)}
+  .dia.libre:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+  .dia.pasado{color:var(--hueso-3);opacity:.4;pointer-events:none}
+  .dia.sel{background:var(--oro);color:#150F04;font-weight:700;border-color:var(--oro)}
+
+  .horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .hora{padding:10px 4px;text-align:center;font-size:13px;background:var(--negro);border:1px solid var(--linea);
+    border-radius:2px;transition:border-color .18s ease, background-color .18s ease, color .18s ease, transform .15s ease}
+  .hora:hover{border-color:var(--oro);transform:translateY(-1px)}
+  .hora:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+  .hora.sel{background:var(--oro);color:#150F04;font-weight:700;border-color:var(--oro)}
+
+  .resumen{margin-top:20px;padding:16px;background:var(--negro);border:1px solid var(--linea);border-radius:3px;
+    font-size:13.5px;color:var(--hueso-2);transition:border-color .2s ease}
+  .resumen b{color:var(--hueso)}
+  .btn-wa{width:100%;justify-content:center;margin-top:18px;background:#25D366;color:#062012}
+  .btn-wa:hover{background:#2eea72;transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.2)}
+  .btn-wa:active{transform:translateY(0)}
+  .nota{margin-top:12px;font-size:12px;color:var(--hueso-3);text-align:center}
+
+  /* confirmación / toast */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);z-index:80;
+    background:var(--humo);border:1px solid var(--oro);border-radius:4px;padding:16px 22px;
+    box-shadow:var(--sombra-lg);max-width:90vw;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .toast.ver{transform:translate(-50%,0)}
+  .toast .t{font-weight:700;color:var(--oro);letter-spacing:.02em}
+  .toast .d{font-size:13px;color:var(--hueso-2);margin-top:4px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--linea);padding:64px 0 40px;position:relative}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot-marca{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:30px;letter-spacing:.03em}
+  .foot-marca .oro{color:var(--oro)}
+  .foot-marca + p{color:var(--hueso-2);margin-top:14px;max-width:34ch;font-size:14.5px}
+  .foot-col h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);margin-bottom:16px}
+  .foot-col a,.foot-col p{display:block;color:var(--hueso-2);font-size:14.5px;margin-bottom:9px;transition:color .2s ease}
+  .foot-col a:hover{color:var(--hueso)}
+  .foot-base{margin-top:52px;padding-top:24px;border-top:1px solid var(--linea-2);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--hueso-3);font-size:12.5px}
+  .foot-base a:hover{color:var(--hueso)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .nav-links,.nav-cta .btn{display:none}
+    .hamburguesa{display:flex}
+    .hero{padding-top:100px}
+    .hero-bg::after{background:
+      linear-gradient(to top, var(--negro) 3%, rgba(10,9,8,.55) 46%, rgba(10,9,8,.35) 100%),
+      linear-gradient(to right, rgba(10,9,8,.72) 0%, rgba(10,9,8,.4) 100%)}
+    .estudio-grid{grid-template-columns:1fr;gap:32px}
+    .galeria{grid-template-columns:repeat(3,1fr)}
+    .servicios{grid-template-columns:1fr}
+    .reserva-grid{grid-template-columns:1fr;gap:24px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .contenedor{padding:0 18px}
+    .hero-meta{gap:26px}
+    .galeria{grid-template-columns:repeat(2,1fr)}
+    .fila-2{grid-template-columns:1fr}
+    .horas{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-base{flex-direction:column}
+    .ticker span{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<!-- filtro de enfoque (mejora capturas de video de baja calidad) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="nitidez" x="0" y="0" width="100%" height="100%">
+    <feConvolveMatrix order="3" preserveAlpha="true" edgeMode="duplicate"
+      kernelMatrix="0 -0.35 0  -0.35 2.4 -0.35  0 -0.35 0"/>
+  </filter>
+</svg>
+<div class="fondo" id="fondo"></div>
+<div class="grano"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="contenedor nav-fila">
+    <a href="#top" class="marca" aria-label="Gemelas Tattoo Ink, inicio">
+      <svg class="glifo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <!-- doble aguja / gemelas -->
+        <path d="M11 3 L11 20 a2.6 2.6 0 0 0 2.6 2.6 h.8 M11 3 h1.6" stroke="#D8AC58" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M21 3 L21 20 a2.6 2.6 0 0 1 -2.6 2.6 h-.8 M21 3 h-1.6" stroke="#D8AC58" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="16" cy="28" r="2.4" fill="#D8AC58"/>
+      </svg>
+      Gemelas&nbsp;Tattoo&nbsp;Ink
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#estudio">Las Gemelas</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#coverup">Antes / Después</a>
+      <a href="#servicios">Servicios</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://instagram.com/gemelas_tattooink" target="_blank" rel="noopener" class="ig-icono" aria-label="Instagram @gemelas_tattooink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="#reservar" class="btn btn-primario">Reservar cita</a>
+      <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="menu-movil" id="menuMovil">
+  <a href="#estudio">Las Gemelas</a>
+  <a href="#trabajos">Trabajos</a>
+  <a href="#coverup">Antes / Después</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#reservar">Reservar cita</a>
+</div>
+
+<main class="envoltura" id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg" data-hero="foto">
+      <img src="assets/hero-gemelas.jpg" alt="Las gemelas tatuadoras de Gemelas Tattoo Ink">
+      <div class="tinte"></div>
+    </div>
+    <div class="contenedor hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow" data-hero="eyebrow">Estudio de tatuajes &amp; piercings · USA</span>
+        <h1 class="hero-titulo">
+          <span class="linea"><span data-hero="linea">El arte</span></span>
+          <span class="linea"><span data-hero="linea">viene de a <span class="oro">dos</span>.</span></span>
+        </h1>
+        <p class="hero-sub" data-hero="sub">Gemelas tatuadoras especialistas en <b style="color:var(--hueso)">cover up</b> y <b style="color:var(--hueso)">realismo a color</b>. Cada pieza empieza con una conversación, no con un catálogo.</p>
+        <div class="hero-acciones" data-hero="acciones">
+          <a href="#reservar" class="btn btn-primario">Reservar una cita</a>
+          <a href="#coverup" class="btn btn-fantasma">Ver cover ups</a>
+        </div>
+        <div class="hero-meta">
+          <div data-hero="meta"><div class="num"><span data-count="28.8" data-dec="1" data-suf="K">0</span></div><div class="lbl">Comunidad IG</div></div>
+          <div data-hero="meta"><div class="num"><span data-count="480" data-suf="+">0</span></div><div class="lbl">Piezas tatuadas</div></div>
+          <div data-hero="meta"><div class="num"><span data-count="4.9" data-dec="1" data-suf="★">0</span></div><div class="lbl">Valoración media</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Cover Up</span><span>Realismo a color</span><span>Piercings</span><span>Fine line</span><span>Blackwork</span><span>Diseño personalizado</span><span>Gemelas Tattoo Ink</span>
+    </div>
+  </div>
+
+  <!-- ============ LAS GEMELAS ============ -->
+  <section id="estudio">
+    <div class="contenedor">
+      <div class="estudio-grid">
+        <div class="estudio-txt reveal">
+          <span class="eyebrow"><span class="ix">01</span> Las Gemelas</span>
+          <h2 class="titulo-sec">Dos hermanas,<br>una misma obsesión.</h2>
+          <p>Somos gemelas y tatuamos juntas. Trabajamos por cita, con material desechable y una sola sesión reservada por franja para que nadie te apure.</p>
+          <p>Nos especializamos en <b style="color:var(--hueso)">cover up</b> —transformar tatuajes viejos en piezas nuevas— y en <b style="color:var(--hueso)">realismo a color</b>. También hacemos piercings, fine line y diseño personalizado.</p>
+          <div class="estudio-firma">— porque lo permanente merece tiempo.</div>
+        </div>
+        <div class="reveal">
+          <img src="assets/hero-gemelas.jpg" alt="Las gemelas tatuadoras" style="border-radius:4px;aspect-ratio:7/8;object-fit:cover;box-shadow:var(--sombra-lg)">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA ============ -->
+  <section id="trabajos">
+    <div class="contenedor">
+      <div class="sec-cab reveal">
+        <span class="eyebrow"><span class="ix">02</span> Portafolio</span>
+        <h2 class="titulo-sec">Trabajos recientes</h2>
+        <p class="intro">Una muestra de piezas hechas en el estudio. Cada una, un encargo único — nunca se repite.</p>
+      </div>
+      <!-- FOTOS DE TRABAJOS: guarda cada una en assets/trabajo-1.jpg … trabajo-8.jpg -->
+      <div class="galeria">
+        <div class="gitem"><img src="assets/trabajo-1.jpg" alt="Oso a color en el antebrazo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+1';"></div>
+        <div class="gitem"><img src="assets/trabajo-2.jpg" alt="Guepardo a color en el antebrazo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+2';"></div>
+        <div class="gitem"><img src="assets/trabajo-3.jpg" alt="Dragón en blackwork en el pecho" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+3';"></div>
+        <div class="gitem"><img src="assets/trabajo-4.jpg" alt="Guerrero en la espalda" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+4';"></div>
+        <div class="gitem"><img src="assets/trabajo-5.jpg" alt="Pluma azul a color en la mano" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+5';"></div>
+        <div class="gitem"><img src="assets/trabajo-6.jpg" alt="Máscara hannya en blackwork en el pecho" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+6';"></div>
+        <div class="gitem"><img src="assets/trabajo-7.jpg" alt="Lettering fine line en la columna" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+7';"></div>
+        <div class="gitem"><img src="assets/trabajo-8.jpg" alt="Lettering «Believe» en el antebrazo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400/1a1512/2b2318?text=Trabajo+8';"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANTES / DESPUÉS ============ -->
+  <section id="coverup" class="cover">
+    <div class="contenedor">
+      <div class="sec-cab centro reveal">
+        <span class="eyebrow centro"><span class="ix">03</span> Cover ups</span>
+        <h2 class="titulo-sec">Antes / Después</h2>
+        <p class="intro" style="margin-left:auto;margin-right:auto">Arrastra la barra para ver cómo transformamos un tatuaje viejo en una pieza nueva. Nuestra especialidad — trabajo real del estudio.</p>
+      </div>
+
+      <div class="comparador-wrap reveal">
+        <div class="comparador" id="comparador" tabindex="0" role="slider"
+             aria-label="Comparador antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <!-- COVER UP: guarda las fotos en assets/despues.jpg y assets/antes.jpg -->
+          <img class="cmp-despues" src="assets/despues.jpg" alt="Después del cover up: peonías azules con mariposa"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x563/241a10/D8AC58?text=DESPUES';">
+          <img class="cmp-antes" id="cmpAntes" src="assets/antes.jpg" alt="Antes del cover up: tribal antiguo"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x563/17130f/6b6058?text=ANTES';">
+          <span class="cmp-etq a">Antes</span>
+          <span class="cmp-etq b">Después</span>
+          <div class="cmp-tirador" id="cmpTirador">
+            <div class="cmp-agarre" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="cmp-pista">◄ Arrastra para comparar ►</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section id="servicios">
+    <div class="contenedor">
+      <div class="sec-cab reveal">
+        <span class="eyebrow"><span class="ix">04</span> Qué hacemos</span>
+        <h2 class="titulo-sec">Servicios</h2>
+      </div>
+      <div class="servicios">
+        <div class="serv reveal"><div class="n">01</div><div><h3>Cover up</h3><p>Nuestra especialidad. Transformamos o cubrimos tatuajes antiguos con un diseño nuevo que funcione sobre lo que ya hay.</p></div></div>
+        <div class="serv reveal"><div class="n">02</div><div><h3>Realismo a color</h3><p>Retratos, naturaleza y color saturado con acabado realista de larga duración.</p></div></div>
+        <div class="serv reveal"><div class="n">03</div><div><h3>Diseño personalizado</h3><p>Creamos una pieza única a partir de tu idea, con boceto y revisión antes de tatuar.</p></div></div>
+        <div class="serv reveal"><div class="n">04</div><div><h3>Fine line &amp; micro</h3><p>Líneas finas, lettering y piezas pequeñas con detalle milimétrico.</p></div></div>
+        <div class="serv reveal"><div class="n">05</div><div><h3>Piercings</h3><p>Perforaciones con joyería de calidad y protocolo de higiene certificado.</p></div></div>
+        <div class="serv reveal"><div class="n">06</div><div><h3>Retoque &amp; repaso</h3><p>Refrescamos tatuajes desgastados para devolverles nitidez y contraste.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESERVAS ============ -->
+  <section id="reservar" class="reservas">
+    <div class="contenedor">
+      <div class="sec-cab reveal">
+        <span class="eyebrow"><span class="ix">05</span> Reserva</span>
+        <h2 class="titulo-sec">Pide tu cita</h2>
+        <p class="intro">Elige día y hora, cuéntanos qué tienes en mente y adjunta una referencia. Te confirmamos por WhatsApp en menos de 24&nbsp;h.</p>
+      </div>
+
+      <form class="reserva-grid" id="formReserva" novalidate>
+        <!-- Columna izquierda: datos -->
+        <div class="panel reveal">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="fila-2">
+            <div class="campo">
+              <label for="contacto">Teléfono / email</label>
+              <input type="text" id="contacto" name="contacto" placeholder="+1 000 000 0000" required>
+            </div>
+            <div class="campo">
+              <label for="servicio">Servicio</label>
+              <select id="servicio" name="servicio">
+                <option>Cover up</option>
+                <option>Realismo a color</option>
+                <option>Diseño personalizado</option>
+                <option>Fine line &amp; micro</option>
+                <option>Piercing</option>
+                <option>Retoque &amp; repaso</option>
+                <option>Primera vez / asesoría</option>
+              </select>
+            </div>
+          </div>
+          <div class="fila-2">
+            <div class="campo">
+              <label for="tamano">Tamaño aprox.</label>
+              <select id="tamano" name="tamano">
+                <option>Pequeño (&lt; 8 cm)</option>
+                <option>Mediano (8–15 cm)</option>
+                <option>Grande (15–25 cm)</option>
+                <option>Manga / gran formato</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="zona">Zona del cuerpo</label>
+              <select id="zona" name="zona">
+                <option>Brazo</option><option>Antebrazo</option><option>Pierna</option>
+                <option>Espalda</option><option>Pecho</option><option>Costillas</option>
+                <option>Mano / dedos</option><option>Cuello</option><option>Otra</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="idea">Cuéntanos tu idea</label>
+            <textarea id="idea" name="idea" rows="3" placeholder="Estilo, elementos, si es cover up describe el tatuaje actual…"></textarea>
+          </div>
+          <div class="campo" style="margin-bottom:0">
+            <label>Referencia (opcional)</label>
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Adjuntar imagen de referencia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+              <div><span class="fuerte">Arrastra una imagen</span> o pulsa para adjuntar</div>
+              <div style="font-size:12px;margin-top:4px;color:var(--hueso-3)">JPG o PNG · máx. 10&nbsp;MB</div>
+              <input type="file" id="inputRef" accept="image/*" hidden>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: calendario + resumen -->
+        <div class="panel reveal">
+          <div class="cal-cab">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="Mes anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="mes" id="calMes">Mes</div>
+            <button type="button" class="cal-nav" id="calNext" aria-label="Mes siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="cal-dow"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="cal-grid" id="calGrid" role="grid" aria-label="Elige un día"></div>
+
+          <label style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hueso-2);margin:22px 0 0">Hora disponible</label>
+          <div class="horas" id="horas">
+            <button type="button" class="hora">11:00</button>
+            <button type="button" class="hora">12:30</button>
+            <button type="button" class="hora">16:00</button>
+            <button type="button" class="hora">17:30</button>
+            <button type="button" class="hora">18:30</button>
+            <button type="button" class="hora">19:30</button>
+          </div>
+
+          <div class="resumen" id="resumen">Selecciona <b>día</b> y <b>hora</b> para ver el resumen de tu cita.</div>
+
+          <button type="submit" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7-3.8-3.2-3.9-3.4-1-1.3-1-2.5.6-1.8.9-2 .5-.3.7-.3h.5c.2 0 .4 0 .6.5s.7 1.8.8 1.9.1.3 0 .5-.2.4-.4.6-.3.4-.2.6.6 1 1.3 1.6a6 6 0 0 0 1.8 1.1c.2.1.4.1.5-.1s.6-.7.8-.9.3-.2.5-.1 1.6.8 1.9.9.4.2.5.3-.1.7-.3 1.3z"/></svg>
+            Reservar por WhatsApp
+          </button>
+          <p class="nota">Demo — no se envía ningún dato. Simula abrir WhatsApp con tu reserva.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="contenedor">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-marca">Gemelas<br><span class="oro">Tattoo Ink</span></div>
+          <p>Gemelas tatuadoras en USA. Especialistas en cover up y realismo a color. Tatuajes &amp; piercings, por cita.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Estudio</h4>
+          <p>Dirección del estudio</p>
+          <p>Ciudad · USA</p>
+          <a href="https://instagram.com/gemelas_tattooink" target="_blank" rel="noopener">@gemelas_tattooink</a>
+          <a href="https://wa.me/17865699720" target="_blank" rel="noopener">WhatsApp · (786) 569-9720</a>
+          <a href="mailto:hola@gemelastattooink.com">hola@gemelastattooink.com</a>
+        </div>
+        <div class="foot-col">
+          <h4>Horario</h4>
+          <p>Mar – Vie · 11:00 – 20:00</p>
+          <p>Sábado · 11:00 – 15:00</p>
+          <p>Dom – Lun · Cerrado</p>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Gemelas Tattoo Ink · Demo de presentación</span>
+        <span>Diseño web · <a href="#top">volver arriba ↑</a></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="t">✓ Reserva preparada</div>
+  <div class="d" id="toastDesc"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GSAP = window.gsap;
+
+  /* ---------- nav: fondo al hacer scroll ---------- */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('desplazado', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- menú móvil ---------- */
+  var burger = document.getElementById('hamburguesa');
+  var menu = document.getElementById('menuMovil');
+  burger.addEventListener('click', function(){
+    var abierto = menu.classList.toggle('abierto');
+    burger.classList.toggle('activo', abierto);
+    burger.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('abierto');
+      burger.classList.remove('activo');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- comparador antes/después ---------- */
+  var cmp = document.getElementById('comparador');
+  var antes = document.getElementById('cmpAntes');
+  var tirador = document.getElementById('cmpTirador');
+  var arrastrando = false;
+  function setPos(pct){
+    pct = Math.max(0, Math.min(100, pct));
+    antes.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+    tirador.style.left = pct + '%';
+    cmp.setAttribute('aria-valuenow', Math.round(pct));
+  }
+  function posFromEvent(e){
+    var r = cmp.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    return (x / r.width) * 100;
+  }
+  cmp.addEventListener('pointerdown', function(e){ arrastrando = true; cmp.setPointerCapture(e.pointerId); setPos(posFromEvent(e)); });
+  cmp.addEventListener('pointermove', function(e){ if(arrastrando) setPos(posFromEvent(e)); });
+  cmp.addEventListener('pointerup', function(){ arrastrando = false; });
+  cmp.addEventListener('pointercancel', function(){ arrastrando = false; });
+  cmp.addEventListener('keydown', function(e){
+    var cur = parseFloat(cmp.getAttribute('aria-valuenow')) || 50;
+    if(e.key === 'ArrowLeft'){ setPos(cur - 4); e.preventDefault(); }
+    if(e.key === 'ArrowRight'){ setPos(cur + 4); e.preventDefault(); }
+    if(e.key === 'Home'){ setPos(0); e.preventDefault(); }
+    if(e.key === 'End'){ setPos(100); e.preventDefault(); }
+  });
+  setPos(50);
+
+  /* ---------- calendario visual ---------- */
+  var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  var hoy = new Date(); hoy.setHours(0,0,0,0);
+  var vista = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  var elegido = { fecha:null, hora:null };
+  var calGrid = document.getElementById('calGrid');
+  var calMes = document.getElementById('calMes');
+
+  function pintarCal(){
+    calMes.textContent = MESES[vista.getMonth()] + ' ' + vista.getFullYear();
+    calGrid.innerHTML = '';
+    var y = vista.getFullYear(), m = vista.getMonth();
+    var primero = new Date(y, m, 1);
+    var offset = (primero.getDay() + 6) % 7; // lunes = 0
+    var dias = new Date(y, m+1, 0).getDate();
+    for(var i=0;i<offset;i++){ var v=document.createElement('div'); v.className='dia vacio'; calGrid.appendChild(v); }
+    for(var d=1; d<=dias; d++){
+      var cel = document.createElement('button');
+      cel.type='button'; cel.textContent=d;
+      var fecha = new Date(y, m, d);
+      var dow = fecha.getDay();
+      var cerrado = (dow === 0 || dow === 1); // dom y lun cerrado
+      if(fecha < hoy || cerrado){
+        cel.className = 'dia pasado'; cel.disabled = true; cel.setAttribute('aria-disabled','true');
+      } else {
+        cel.className = 'dia libre';
+        (function(f, boton){
+          boton.addEventListener('click', function(){
+            calGrid.querySelectorAll('.dia.sel').forEach(function(x){ x.classList.remove('sel'); });
+            boton.classList.add('sel');
+            elegido.fecha = f; actualizarResumen();
+          });
+        })(fecha, cel);
+      }
+      calGrid.appendChild(cel);
+    }
+    if(elegido.fecha && elegido.fecha.getMonth()===m && elegido.fecha.getFullYear()===y){
+      calGrid.querySelectorAll('.dia.libre').forEach(function(b){
+        if(parseInt(b.textContent,10)===elegido.fecha.getDate()) b.classList.add('sel');
+      });
+    }
+  }
+  document.getElementById('calPrev').addEventListener('click', function(){
+    var min = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    var prev = new Date(vista.getFullYear(), vista.getMonth()-1, 1);
+    if(prev >= min){ vista = prev; pintarCal(); }
+  });
+  document.getElementById('calNext').addEventListener('click', function(){
+    vista = new Date(vista.getFullYear(), vista.getMonth()+1, 1); pintarCal();
+  });
+  pintarCal();
+
+  /* ---------- horas ---------- */
+  document.getElementById('horas').querySelectorAll('.hora').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.hora.sel').forEach(function(x){ x.classList.remove('sel'); });
+      btn.classList.add('sel'); elegido.hora = btn.textContent.trim(); actualizarResumen();
+    });
+  });
+
+  function fechaLarga(f){
+    var dowN = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][f.getDay()];
+    return dowN + ' ' + f.getDate() + ' de ' + MESES[f.getMonth()].toLowerCase();
+  }
+  var resumen = document.getElementById('resumen');
+  function actualizarResumen(){
+    resumen.style.borderColor = '';
+    if(elegido.fecha && elegido.hora){
+      resumen.innerHTML = 'Tu cita: <b>' + fechaLarga(elegido.fecha) + '</b> a las <b>' + elegido.hora + '</b>. Te confirmamos por WhatsApp.';
+    } else if(elegido.fecha){
+      resumen.innerHTML = 'Día elegido: <b>' + fechaLarga(elegido.fecha) + '</b>. Ahora elige una <b>hora</b>.';
+    } else {
+      resumen.innerHTML = 'Selecciona <b>día</b> y <b>hora</b> para ver el resumen de tu cita.';
+    }
+  }
+
+  /* ---------- dropzone (visual, sin subida real) ---------- */
+  var dz = document.getElementById('dropzone');
+  var inputRef = document.getElementById('inputRef');
+  var refNombre = null;
+  function mostrarRef(nombre){
+    refNombre = nombre;
+    dz.classList.add('lleno');
+    dz.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 6L9 17l-5-5"/></svg>'
+      + '<div><span class="fuerte">' + nombre + '</span> adjuntado</div>'
+      + '<div style="font-size:12px;margin-top:4px;color:var(--hueso-3)">Pulsa para cambiar</div>';
+  }
+  dz.addEventListener('click', function(){ inputRef.click(); });
+  dz.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); inputRef.click(); } });
+  inputRef.addEventListener('change', function(){ if(inputRef.files && inputRef.files[0]) mostrarRef(inputRef.files[0].name); });
+  ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); if(ev!=='drop') dz.classList.remove('over'); }); });
+  dz.addEventListener('drop', function(e){
+    e.preventDefault(); dz.classList.remove('over');
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) mostrarRef(f.name);
+  });
+
+  /* ---------- envío simulado ---------- */
+  var form = document.getElementById('formReserva');
+  var toast = document.getElementById('toast');
+  var toastDesc = document.getElementById('toastDesc');
+  var WHATSAPP = '17865699720'; // WhatsApp real de Gemelas Tattoo Ink · (786) 569-9720
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre = document.getElementById('nombre');
+    if(!nombre.value.trim()){ nombre.focus(); nombre.style.borderColor = 'var(--oro)'; return; }
+    if(!elegido.fecha || !elegido.hora){
+      resumen.style.borderColor = 'var(--oro)';
+      resumen.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    var servicio = document.getElementById('servicio').value;
+    var msg = '¡Hola Gemelas Tattoo Ink! Quiero reservar una cita.\n'
+      + '• Nombre: ' + nombre.value.trim() + '\n'
+      + '• Servicio: ' + servicio + '\n'
+      + '• Tamaño: ' + document.getElementById('tamano').value + '\n'
+      + '• Zona: ' + document.getElementById('zona').value + '\n'
+      + '• Día: ' + fechaLarga(elegido.fecha) + ' — ' + elegido.hora + '\n'
+      + (refNombre ? '• Referencia: ' + refNombre + '\n' : '')
+      + (document.getElementById('idea').value.trim() ? '• Idea: ' + document.getElementById('idea').value.trim() : '');
+    toastDesc.textContent = servicio + ' · ' + fechaLarga(elegido.fecha) + ' a las ' + elegido.hora;
+    toast.classList.add('ver');
+    setTimeout(function(){ toast.classList.remove('ver'); }, 4200);
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  /* ================= ANIMACIONES (GSAP) ================= */
+  function contar(el){
+    var val = parseFloat(el.dataset.count) || 0;
+    var dec = parseInt(el.dataset.dec || '0', 10);
+    var suf = el.dataset.suf || '';
+    if(reduce || !GSAP){ el.textContent = val.toFixed(dec) + suf; return; }
+    var obj = {v:0};
+    GSAP.to(obj, {v:val, duration:1.3, ease:'power2.out',
+      onUpdate:function(){ el.textContent = obj.v.toFixed(dec) + suf; }});
+  }
+
+  if(reduce || !GSAP){
+    // sin animaciones: mostrar contadores finales, resto ya visible por CSS
+    document.querySelectorAll('[data-count]').forEach(contar);
+    return;
+  }
+
+  GSAP.registerPlugin(window.ScrollTrigger);
+
+  /* 1. secuencia de entrada del hero (máscara de líneas como la referencia) */
+  GSAP.timeline({defaults:{ease:'power4.out'}})
+    .from('[data-hero="foto"]', {opacity:0, scale:1.08, duration:1.6, ease:'power3.out'}, 0)
+    .from('[data-hero="eyebrow"]', {y:18, opacity:0, duration:.7}, .1)
+    .from('[data-hero="linea"]', {yPercent:115, duration:1, stagger:.12}, '-=.3')
+    .from('[data-hero="sub"]', {y:24, opacity:0, duration:.8}, '-=.5')
+    .from('[data-hero="acciones"]', {y:22, opacity:0, duration:.7}, '-=.5')
+    .from('[data-hero="meta"]', {y:26, opacity:0, duration:.7, stagger:.1,
+      onStart:function(){ document.querySelectorAll('[data-count]').forEach(contar); }}, '-=.4');
+
+  /* 2. ticker infinito */
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+  GSAP.to(track, {xPercent:-50, repeat:-1, duration:24, ease:'none'});
+
+  /* 3. reveals al hacer scroll */
+  GSAP.utils.toArray('.reveal').forEach(function(el){
+    GSAP.from(el, {y:40, opacity:0, duration:.85, ease:'power3.out',
+      scrollTrigger:{trigger:el, start:'top 86%'}});
+  });
+
+  /* 4. galería en cascada */
+  GSAP.from('.galeria .gitem', {y:44, opacity:0, duration:.7, ease:'power3.out', stagger:.06,
+    scrollTrigger:{trigger:'.galeria', start:'top 82%'}});
+
+  /* 5. servicios en cascada */
+  GSAP.from('.servicios .serv', {y:34, opacity:0, duration:.6, ease:'power3.out', stagger:.07,
+    scrollTrigger:{trigger:'.servicios', start:'top 84%'}});
+
+  /* 6. entrada del comparador con easing elástico */
+  GSAP.from('.comparador', {scale:.94, opacity:0, duration:1, ease:'elastic.out(1,.7)',
+    scrollTrigger:{trigger:'.comparador', start:'top 80%'}});
+
+  /* 7. parallax sutil del fondo */
+  GSAP.to('#fondo', {yPercent:8, ease:'none',
+    scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:1}});
+})();
+</script>
+</body>
+</html>

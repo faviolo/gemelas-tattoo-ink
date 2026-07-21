@@ -1,0 +1,14 @@
+{
+  "name": "gemelas-tattoo-ink-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo web Gemelas Tattoo Ink",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "shot": "node screenshot.mjs http://localhost:3000"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.3.0"
+  }
+}

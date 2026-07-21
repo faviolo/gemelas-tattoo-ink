@@ -1,0 +1,11 @@
+# Deploy estático: Vercel solo necesita index.html + assets/.
+# Ignoramos el tooling de dev para que no intente instalar puppeteer.
+node_modules
+package.json
+package-lock.json
+serve.mjs
+screenshot.mjs
+assets/originales
+temporary screenshots
+CLAUDE website.md
+camino-a-la-final-demo.html
