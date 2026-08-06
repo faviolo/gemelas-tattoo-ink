@@ -9,6 +9,20 @@ Sitio web de presentación para **Gemelas Tattoo Ink** — estudio de tatuajes y
   **Servicios** y **Reservas** (formulario visual que abre WhatsApp con los datos).
 - Un solo `index.html` autocontenido (CSS inline + JS vanilla), animaciones con GSAP.
 
+## Wok Fit — recetario fitness (`recetas-fitness/`)
+App aparte, en la misma línea técnica (un solo HTML autocontenido, sin dependencias):
+recetas fitness de comida que normalmente se pide fuera (china, japonesa, tailandesa,
+coreana, india, mexicana y vietnamita).
+
+- 24 recetas con macros por ración y comparativa de calorías frente al take away.
+- Filtros por cocina, objetivo (definición / volumen / mantenimiento), tiempo y búsqueda
+  por ingrediente; orden por proteína, calorías, tiempo o ahorro.
+- Ficha con ingredientes que se reescalan según las raciones, pasos y trucos.
+- Favoritos y "Mi plan" con macros totales y **lista de la compra agregada** (suma los
+  ingredientes repetidos de varias recetas y se copia al portapapeles).
+- Calculadora de calorías y macros (Mifflin-St Jeor) que se compara con el plan.
+- Todo se guarda en `localStorage`. Se abre en `http://localhost:3000/recetas-fitness/`.
+
 ## Desarrollo local
 ```bash
 npm install        # solo para el tooling de capturas (puppeteer)
