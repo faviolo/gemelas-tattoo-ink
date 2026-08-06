@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wok Fit · Recetas fitness de comida asiática y del mundo</title>
+<meta name="description" content="Wok Fit — recetario de platos que normalmente pides fuera (china, japonesa, tailandesa, coreana, india, mexicana) en versión fitness. Sin cerdo y sin picante: macros, porciones escalables, plan y lista de la compra.">
+<meta name="theme-color" content="#0B0F0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%A2%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    /* ---- Paleta (editar aquí para re-pintar) ---- */
+    --tinta:#0B0F0E;        /* fondo base */
+    --carbon:#111917;       /* superficie elevada */
+    --humo:#18211F;         /* superficie flotante */
+    --hueso:#EAF2EE;        /* texto principal */
+    --hueso-2:rgba(234,242,238,.64);
+    --hueso-3:rgba(234,242,238,.40);
+    --jade:#3FD9A0;         /* acento principal */
+    --jade-claro:#7BEFC4;
+    --jade-osc:#0E2E24;
+    --chili:#FF6B4A;        /* picante / calorías de más */
+    --ambar:#F5B841;        /* carbohidratos */
+    --grasa:#FF8A65;        /* grasas */
+    --linea:rgba(234,242,238,.12);
+    --linea-2:rgba(234,242,238,.06);
+    --sombra-sm:0 1px 2px rgba(0,0,0,.5), 0 4px 14px rgba(0,0,0,.25);
+    --sombra-md:0 4px 12px rgba(0,0,0,.55), 0 18px 44px rgba(0,0,0,.3);
+    --sombra-lg:0 8px 24px rgba(0,0,0,.6), 0 30px 80px rgba(0,0,0,.42);
+    --radio:14px;
+    --cab:64px;             /* alto de la cabecera fija */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    background:var(--tinta);
+    color:var(--hueso);
+    font-family:'Archivo',system-ui,-apple-system,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.sin-scroll{overflow:hidden}
+  ::selection{background:var(--jade);color:#04120D}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
+  :focus-visible{outline:2px solid var(--jade-claro);outline-offset:2px;border-radius:4px}
+  h1,h2,h3{line-height:1.15}
+
+  .fondo{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 40% at 12% -6%, rgba(63,217,160,.14), transparent 62%),
+      radial-gradient(ellipse 45% 40% at 92% 4%, rgba(255,107,74,.08), transparent 60%),
+      radial-gradient(ellipse 120% 70% at 50% 116%, rgba(24,33,31,.9), transparent 72%);
+  }
+  .grano{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .envoltura{position:relative;z-index:2}
+  .contenedor{width:100%;max-width:1220px;margin:0 auto;padding:0 20px}
+
+  /* ---------- tipografía utilitaria ---------- */
+  .display{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+  .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--jade);
+    font-weight:700;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--jade)}
+  .titulo-sec{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(30px,5vw,46px);
+    line-height:1;margin-top:10px}
+  .apunte{color:var(--hueso-2);font-size:14.5px;max-width:62ch}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- cabecera ---------- */
+  .cabecera{position:sticky;top:0;z-index:60;height:var(--cab);display:flex;align-items:center;
+    background:rgba(11,15,14,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--linea-2)}
+  .cabecera .contenedor{display:flex;align-items:center;gap:16px}
+  .marca{display:flex;align-items:center;gap:9px;font-family:'Bebas Neue',Impact,sans-serif;
+    font-size:24px;letter-spacing:.06em;white-space:nowrap}
+  .marca .punto{color:var(--jade)}
+  .nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+  .nav a{padding:8px 12px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--hueso-2);
+    transition:color .2s ease,background-color .2s ease}
+  .nav a:hover{color:var(--hueso);background:var(--linea-2)}
+  @media(max-width:860px){.nav a{display:none}}
+
+  /* ---------- botones ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;
+    border-radius:10px;font-weight:700;font-size:13.5px;letter-spacing:.01em;
+    border:1px solid transparent;transition:transform .18s ease,background-color .2s ease,
+    border-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primario{background:var(--jade);color:#04120D;box-shadow:var(--sombra-sm)}
+  .btn-primario:hover{background:var(--jade-claro)}
+  .btn-fantasma{border-color:var(--linea);color:var(--hueso);background:rgba(234,242,238,.03)}
+  .btn-fantasma:hover{border-color:var(--jade);color:var(--jade)}
+  .btn-mini{padding:8px 12px;font-size:12.5px;border-radius:9px}
+  .btn-plan{position:relative}
+  .btn-plan .cuenta{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
+    height:20px;padding:0 6px;border-radius:99px;background:#04120D;color:var(--jade);
+    font-size:11.5px;font-weight:800}
+  .btn-plan[data-vacio="si"] .cuenta{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(44px,7vw,84px) 0 clamp(26px,4vw,40px)}
+  .hero h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(44px,9vw,92px);line-height:.92;
+    margin:14px 0 0}
+  .hero h1 em{font-style:normal;color:var(--jade)}
+  .hero p{margin-top:18px;font-size:clamp(15px,1.6vw,17.5px);color:var(--hueso-2);max-width:60ch}
+  .nota-dieta{margin-top:14px;font-size:14px;color:var(--hueso-2);
+    display:inline-block;padding:9px 14px;border-radius:10px;
+    background:rgba(63,217,160,.08);border:1px solid rgba(63,217,160,.22)}
+  .nota-dieta strong{color:var(--jade)}
+  .hero-acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hero-datos{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;padding-top:26px;
+    border-top:1px solid var(--linea-2)}
+  .hero-datos div strong{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:32px;
+    line-height:1;color:var(--jade)}
+  .hero-datos div span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hueso-3)}
+
+  /* ---------- filtros ---------- */
+  .filtros{position:sticky;top:var(--cab);z-index:50;padding:14px 0;
+    background:rgba(11,15,14,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--linea-2)}
+  .fila-busca{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .campo-busca{position:relative;flex:1 1 260px;min-width:0}
+  .campo-busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.45}
+  .campo-busca input{width:100%;padding:12px 40px 12px 40px;border-radius:11px;
+    background:var(--carbon);border:1px solid var(--linea);font-size:15px}
+  .campo-busca input::placeholder{color:var(--hueso-3)}
+  .campo-busca input:focus{border-color:var(--jade);outline:none}
+  .limpiar-busca{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;
+    border-radius:50%;color:var(--hueso-3);font-size:15px;line-height:1}
+  .limpiar-busca:hover{background:var(--linea-2);color:var(--hueso)}
+  .selec{padding:12px 14px;border-radius:11px;background:var(--carbon);border:1px solid var(--linea);
+    font-size:14px;cursor:pointer}
+  .selec:focus{border-color:var(--jade);outline:none}
+  .chips{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;
+    scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{height:4px}
+  .chips::-webkit-scrollbar-thumb{background:var(--linea);border-radius:99px}
+  .chip{flex:0 0 auto;padding:8px 14px;border-radius:99px;border:1px solid var(--linea);
+    font-size:13px;font-weight:600;color:var(--hueso-2);white-space:nowrap;
+    transition:all .18s ease;background:rgba(234,242,238,.02)}
+  .chip:hover{color:var(--hueso);border-color:var(--hueso-3)}
+  .chip[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#04120D}
+  .barra-estado{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;
+    font-size:13px;color:var(--hueso-3)}
+  .barra-estado button{font-size:13px;font-weight:600;color:var(--jade);text-decoration:underline;
+    text-underline-offset:3px}
+
+  /* ---------- rejilla de recetas ---------- */
+  .seccion{padding:clamp(34px,5vw,58px) 0}
+  .cabecera-sec{margin-bottom:26px}
+  .rejilla{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .tarjeta{position:relative;display:flex;flex-direction:column;background:var(--carbon);
+    border:1px solid var(--linea-2);border-radius:var(--radio);overflow:hidden;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .tarjeta:hover{transform:translateY(-3px);border-color:var(--linea);box-shadow:var(--sombra-md)}
+  .tapa{position:relative;height:118px;display:flex;align-items:center;justify-content:center;
+    font-size:46px;line-height:1;overflow:hidden}
+  .tapa::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 40%,rgba(17,25,23,.92))}
+  .tapa span{position:relative;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .tapa .cocina{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:99px;
+    background:rgba(4,18,13,.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14)}
+  .fav{position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(4,18,13,.6);backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.14);font-size:15px;transition:transform .18s ease}
+  .fav:hover{transform:scale(1.1)}
+  .fav[aria-pressed="true"]{background:var(--jade);border-color:var(--jade)}
+  .cuerpo{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1;gap:10px}
+  .cuerpo h3{font-size:17px;font-weight:700;line-height:1.25}
+  .cuerpo .desc{font-size:13.5px;color:var(--hueso-2);flex:1}
+  .meta{display:flex;gap:12px;font-size:12px;color:var(--hueso-3);flex-wrap:wrap}
+  .meta span{display:inline-flex;align-items:center;gap:5px}
+  .macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:11px;
+    border-top:1px solid var(--linea-2)}
+  .macro{text-align:center}
+  .macro b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+  .macro small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--hueso-3)}
+  .macro.kcal b{color:var(--hueso)}
+  .macro.p b{color:var(--jade)}
+  .macro.c b{color:var(--ambar)}
+  .macro.g b{color:var(--grasa)}
+  .barra-macro{display:flex;height:5px;border-radius:99px;overflow:hidden;background:var(--linea-2)}
+  .barra-macro i{display:block;height:100%}
+  .acciones-tarjeta{display:flex;gap:8px}
+  .acciones-tarjeta .btn{flex:1}
+  .tarjeta[data-en-plan="si"]{border-color:rgba(63,217,160,.45)}
+  .etiquetas{display:flex;flex-wrap:wrap;gap:6px}
+  .etiqueta{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 8px;border-radius:6px;background:var(--linea-2);color:var(--hueso-2)}
+  .etiqueta.veg{background:rgba(63,217,160,.14);color:var(--jade)}
+
+  .vacio{text-align:center;padding:60px 20px;color:var(--hueso-3)}
+  .vacio strong{display:block;font-size:19px;color:var(--hueso);margin-bottom:8px}
+
+  /* ---------- calculadora ---------- */
+  .calc{background:var(--carbon);border:1px solid var(--linea-2);border-radius:var(--radio);
+    padding:clamp(20px,3vw,30px)}
+  .calc-rejilla{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    margin-top:20px}
+  .campo label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--hueso-3);margin-bottom:6px;font-weight:700}
+  .campo input,.campo select{width:100%;padding:11px 12px;border-radius:10px;background:var(--humo);
+    border:1px solid var(--linea);font-size:15px}
+  .campo input:focus,.campo select:focus{border-color:var(--jade);outline:none}
+  .resultado{margin-top:22px;padding-top:20px;border-top:1px solid var(--linea-2);
+    display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+  .resultado .caja{background:var(--humo);border-radius:11px;padding:14px;text-align:center}
+  .resultado .caja b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1}
+  .resultado .caja small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hueso-3)}
+  .aviso{margin-top:16px;font-size:12.5px;color:var(--hueso-3);line-height:1.6}
+
+  /* ---------- despensa ---------- */
+  .despensa{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .item-despensa{background:var(--carbon);border:1px solid var(--linea-2);border-radius:12px;padding:16px}
+  .item-despensa h4{font-size:15px;margin-bottom:5px}
+  .item-despensa p{font-size:13px;color:var(--hueso-2)}
+  .item-despensa .porque{margin-top:8px;font-size:12px;color:var(--jade)}
+
+  /* ---------- modal receta ---------- */
+  .velo{position:fixed;inset:0;z-index:90;background:rgba(4,8,7,.72);backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .velo.abierto{opacity:1;pointer-events:auto}
+  .modal{position:fixed;z-index:100;inset:auto 0 0 0;margin:0 auto;width:min(880px,100%);
+    max-height:92vh;background:var(--carbon);border:1px solid var(--linea);
+    border-radius:18px 18px 0 0;display:flex;flex-direction:column;
+    transform:translateY(102%);transition:transform .32s cubic-bezier(.22,1,.36,1);
+    box-shadow:var(--sombra-lg)}
+  .modal.abierto{transform:translateY(0)}
+  /* display:flex gana al atributo hidden del navegador: hay que anularlo a mano
+     o el modal invisible se queda interceptando clics en medio de la página */
+  .modal[hidden],.panel[hidden]{display:none}
+  .modal:not(.abierto),.panel:not(.abierto){pointer-events:none}
+  @media(min-width:760px){
+    .modal{inset:50% auto auto 50%;transform:translate(-50%,-46%) scale(.97);opacity:0;
+      border-radius:18px;max-height:88vh}
+    .modal.abierto{transform:translate(-50%,-50%) scale(1);opacity:1}
+  }
+  .modal-cab{position:relative;padding:22px 22px 16px;border-bottom:1px solid var(--linea-2);flex:0 0 auto}
+  .modal-cab .cocina{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--jade)}
+  .modal-cab h2{font-size:clamp(21px,3vw,29px);margin-top:6px;padding-right:44px}
+  .modal-cab .desc{font-size:14px;color:var(--hueso-2);margin-top:8px}
+  .cerrar{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;background:var(--humo);font-size:17px;color:var(--hueso-2)}
+  .cerrar:hover{background:var(--linea);color:var(--hueso)}
+  .modal-cuerpo{overflow-y:auto;padding:20px 22px 26px;flex:1 1 auto;overscroll-behavior:contain}
+  .modal-pie{flex:0 0 auto;padding:14px 22px;border-top:1px solid var(--linea-2);
+    display:flex;gap:10px;background:var(--carbon);border-radius:0 0 18px 18px}
+  .modal-pie .btn{flex:1}
+  .bloque{margin-top:24px}
+  .bloque:first-child{margin-top:0}
+  .bloque h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--hueso-3);
+    margin-bottom:12px;font-weight:700}
+  .porciones{display:flex;align-items:center;gap:12px;background:var(--humo);border-radius:11px;
+    padding:10px 14px}
+  .porciones button{width:32px;height:32px;border-radius:9px;background:var(--carbon);
+    border:1px solid var(--linea);font-size:17px;font-weight:700;line-height:1}
+  .porciones button:hover:not(:disabled){border-color:var(--jade);color:var(--jade)}
+  .porciones button:disabled{opacity:.35;cursor:not-allowed}
+  .porciones .valor{font-weight:700;min-width:96px;text-align:center;font-size:14.5px}
+  .lista-ing{display:grid;gap:2px}
+  .lista-ing li{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;
+    border-bottom:1px solid var(--linea-2);font-size:14.5px;list-style:none}
+  .lista-ing li:last-child{border-bottom:none}
+  .lista-ing .cant{color:var(--jade);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .grupo-ing{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hueso-3);
+    margin:14px 0 4px;font-weight:700}
+  .grupo-ing:first-child{margin-top:0}
+  .pasos{counter-reset:paso;display:grid;gap:14px}
+  .pasos li{list-style:none;display:flex;gap:13px;font-size:14.5px;color:var(--hueso-2)}
+  .pasos li::before{counter-increment:paso;content:counter(paso);flex:0 0 26px;height:26px;
+    border-radius:8px;background:var(--jade-osc);color:var(--jade);font-weight:800;font-size:12.5px;
+    display:grid;place-items:center;margin-top:2px}
+  .tips{display:grid;gap:9px}
+  .tips li{list-style:none;display:flex;gap:10px;font-size:14px;color:var(--hueso-2)}
+  .tips li::before{content:"→";color:var(--jade);font-weight:700;flex:0 0 auto}
+  .compara{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .compara div{padding:14px;border-radius:11px;text-align:center}
+  .compara .fuera{background:rgba(255,107,74,.1);border:1px solid rgba(255,107,74,.24)}
+  .compara .casa{background:rgba(63,217,160,.1);border:1px solid rgba(63,217,160,.28)}
+  .compara b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1.05}
+  .compara .fuera b{color:var(--chili)}
+  .compara .casa b{color:var(--jade)}
+  .compara small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hueso-3)}
+  .ahorro{margin-top:10px;font-size:13.5px;color:var(--hueso-2);text-align:center}
+  .ahorro b{color:var(--jade)}
+  .macro-detalle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .macro-detalle .caja{background:var(--humo);border-radius:11px;padding:13px 8px;text-align:center}
+  .macro-detalle .caja b{display:block;font-size:21px;font-weight:800;line-height:1.2}
+  .macro-detalle .caja small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--hueso-3)}
+
+  /* ---------- panel plan ---------- */
+  .panel{position:fixed;top:0;right:0;bottom:0;z-index:100;width:min(420px,100%);
+    background:var(--carbon);border-left:1px solid var(--linea);display:flex;flex-direction:column;
+    transform:translateX(101%);transition:transform .3s cubic-bezier(.22,1,.36,1);box-shadow:var(--sombra-lg)}
+  .panel.abierto{transform:translateX(0)}
+  .panel-cab{padding:18px 20px;border-bottom:1px solid var(--linea-2);display:flex;
+    align-items:center;gap:12px;flex:0 0 auto}
+  .panel-cab h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:25px;flex:1}
+  .panel-cuerpo{flex:1 1 auto;overflow-y:auto;padding:18px 20px;overscroll-behavior:contain}
+  .panel-pie{flex:0 0 auto;padding:14px 20px;border-top:1px solid var(--linea-2);display:grid;gap:8px}
+  .pestanas{display:flex;gap:6px;padding:0 20px 14px;flex:0 0 auto}
+  .pestanas button{flex:1;padding:9px;border-radius:9px;font-size:13px;font-weight:700;
+    color:var(--hueso-3);background:var(--humo)}
+  .pestanas button[aria-selected="true"]{background:var(--jade);color:#04120D}
+  .fila-plan{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linea-2)}
+  .fila-plan .icono{font-size:26px;line-height:1.2}
+  .fila-plan .info{flex:1;min-width:0}
+  .fila-plan h4{font-size:14.5px;font-weight:700}
+  .fila-plan .sub{font-size:12.5px;color:var(--hueso-3);margin-top:2px}
+  .fila-plan .quitar{color:var(--hueso-3);font-size:15px;padding:4px}
+  .fila-plan .quitar:hover{color:var(--chili)}
+  .stepper{display:inline-flex;align-items:center;gap:8px;margin-top:8px}
+  .stepper button{width:26px;height:26px;border-radius:7px;background:var(--humo);
+    border:1px solid var(--linea);font-size:14px;font-weight:700;line-height:1}
+  .stepper button:hover:not(:disabled){border-color:var(--jade);color:var(--jade)}
+  .stepper button:disabled{opacity:.35;cursor:not-allowed}
+  .stepper .v{font-size:13px;font-weight:700;min-width:66px;text-align:center}
+  .totales{background:var(--humo);border-radius:12px;padding:14px;margin-bottom:16px}
+  .totales .tit{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hueso-3);
+    font-weight:700;margin-bottom:10px}
+  .totales .rej{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+  .totales .rej b{display:block;font-size:17px;font-weight:800}
+  .totales .rej small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--hueso-3)}
+  .objetivo-linea{margin-top:12px;padding-top:12px;border-top:1px solid var(--linea-2);font-size:12.5px;
+    color:var(--hueso-2)}
+  .progreso{height:6px;border-radius:99px;background:var(--linea-2);overflow:hidden;margin-top:7px}
+  .progreso i{display:block;height:100%;background:var(--jade);transition:width .35s ease}
+  .progreso.pasado i{background:var(--chili)}
+  .compra-grupo{margin-bottom:18px}
+  .compra-grupo h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade);
+    font-weight:700;margin-bottom:8px}
+  .compra-item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;cursor:pointer}
+  .compra-item input{margin-top:4px;width:16px;height:16px;accent-color:var(--jade);flex:0 0 auto;cursor:pointer}
+  .compra-item.marcado span{text-decoration:line-through;color:var(--hueso-3)}
+  .compra-item .cant{color:var(--jade);font-weight:700;font-variant-numeric:tabular-nums}
+  .compra-item.marcado .cant{color:var(--hueso-3)}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;
+    background:var(--humo);border:1px solid var(--linea);border-radius:11px;padding:12px 18px;
+    font-size:14px;font-weight:600;box-shadow:var(--sombra-md);opacity:0;pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;max-width:calc(100% - 40px);text-align:center}
+  .toast.visible{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- pie ---------- */
+  .pie{padding:40px 0;border-top:1px solid var(--linea-2);margin-top:30px;
+    font-size:13px;color:var(--hueso-3);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .pie .jade{color:var(--jade)}
+
+  /* en móvil la barra de filtros ocupaba media pantalla: se compacta y deja de ser fija */
+  @media(max-width:700px){
+    .filtros{position:static}
+    .fila-busca{gap:8px}
+    .campo-busca{flex:1 1 100%}
+    .selec{flex:1 1 calc(50% - 4px);min-width:0;padding:10px 12px;font-size:13.5px}
+  }
+  @media(max-width:520px){
+    .macros{grid-template-columns:repeat(4,1fr)}
+    .compara{grid-template-columns:1fr}
+    .modal-cuerpo{padding:18px 16px 22px}
+    .modal-cab{padding:18px 16px 14px}
+    .modal-pie{padding:12px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
+
+<div class="envoltura">
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="#top">🥢 WOK FIT<span class="punto">.</span></a>
+      <nav class="nav">
+        <a href="#recetas">Recetas</a>
+        <a href="#calculadora">Mis macros</a>
+        <a href="#despensa">Despensa</a>
+      </nav>
+      <button class="btn btn-primario btn-plan" id="abrirPlan" data-vacio="si">
+        Mi plan <span class="cuenta" id="cuentaPlan">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ---------------- hero ---------------- -->
+  <section class="hero" id="top">
+    <div class="contenedor">
+      <span class="eyebrow">Comida de restaurante, macros de gimnasio</span>
+      <h1>LO QUE PIDES FUERA,<br><em>HECHO EN CASA</em><br>Y CON PROTEÍNA</h1>
+      <p>Chino, japonés, tailandés, coreano, indio y mexicano en versión fitness. Mismos sabores
+         que el take away, con la mitad de calorías y el doble de proteína. Elige recetas, ajusta
+         porciones y llévate la lista de la compra hecha.</p>
+      <p class="nota-dieta"><strong>Sin cerdo y sin picante:</strong> ninguna de las 24 recetas
+         lleva carne de cerdo, chile, guindilla ni pastas picantes.</p>
+      <div class="hero-acciones">
+        <a class="btn btn-primario" href="#recetas">Ver el recetario</a>
+        <button class="btn btn-fantasma" id="btnSorpresa">🎲 Sorpréndeme</button>
+        <a class="btn btn-fantasma" href="#calculadora">Calcular mis macros</a>
+      </div>
+      <div class="hero-datos">
+        <div><strong id="datoRecetas">0</strong><span>Recetas</span></div>
+        <div><strong id="datoCocinas">0</strong><span>Cocinas</span></div>
+        <div><strong id="datoProteina">0 g</strong><span>Proteína media</span></div>
+        <div><strong id="datoTiempo">0 min</strong><span>Tiempo medio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- filtros ---------------- -->
+  <div class="filtros" id="recetas">
+    <div class="contenedor">
+      <div class="fila-busca">
+        <div class="campo-busca">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="busqueda" placeholder="Buscar receta o ingrediente (pollo, gambas, tofu…)"
+                 aria-label="Buscar receta o ingrediente" autocomplete="off">
+          <button class="limpiar-busca" id="limpiarBusca" aria-label="Limpiar búsqueda" hidden>✕</button>
+        </div>
+        <select class="selec" id="filtroObjetivo" aria-label="Filtrar por objetivo">
+          <option value="">Cualquier objetivo</option>
+          <option value="definicion">Definición · déficit</option>
+          <option value="volumen">Volumen · superávit</option>
+          <option value="mantenimiento">Mantenimiento</option>
+        </select>
+        <select class="selec" id="filtroTiempo" aria-label="Filtrar por tiempo">
+          <option value="">Cualquier tiempo</option>
+          <option value="20">Hasta 20 min</option>
+          <option value="30">Hasta 30 min</option>
+          <option value="45">Hasta 45 min</option>
+        </select>
+        <select class="selec" id="orden" aria-label="Ordenar recetas">
+          <option value="proteina">Más proteína</option>
+          <option value="kcal">Menos calorías</option>
+          <option value="tiempo">Más rápidas</option>
+          <option value="ahorro">Más ahorro vs. take away</option>
+          <option value="nombre">A–Z</option>
+        </select>
+      </div>
+
+      <div class="chips" id="chipsCocina" role="group" aria-label="Filtrar por cocina"></div>
+
+      <div class="barra-estado">
+        <span id="contadorRecetas">—</span>
+        <button id="soloFavoritos" hidden>Ver solo favoritos</button>
+        <button id="limpiarFiltros" hidden>Quitar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------------- recetario ---------------- -->
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="rejilla" id="rejilla"></div>
+      <div class="vacio" id="sinResultados" hidden>
+        <strong>Nada por aquí</strong>
+        Prueba con otro ingrediente o quita algún filtro.
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- calculadora ---------------- -->
+  <section class="seccion" id="calculadora">
+    <div class="contenedor">
+      <div class="cabecera-sec">
+        <span class="eyebrow">Paso 1</span>
+        <h2 class="titulo-sec">CUÁNTO TIENES QUE COMER</h2>
+        <p class="apunte">Calculamos tu gasto con la fórmula de Mifflin-St Jeor y repartimos los macros
+          según tu objetivo. Guardamos el resultado para comparar con lo que vayas metiendo en tu plan.</p>
+      </div>
+
+      <div class="calc">
+        <div class="calc-rejilla">
+          <div class="campo">
+            <label for="cSexo">Sexo</label>
+            <select id="cSexo"><option value="h">Hombre</option><option value="m">Mujer</option></select>
+          </div>
+          <div class="campo">
+            <label for="cEdad">Edad</label>
+            <input type="number" id="cEdad" value="30" min="14" max="90" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="cPeso">Peso (kg)</label>
+            <input type="number" id="cPeso" value="75" min="35" max="250" step="0.5" inputmode="decimal">
+          </div>
+          <div class="campo">
+            <label for="cAltura">Altura (cm)</label>
+            <input type="number" id="cAltura" value="175" min="120" max="230" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="cActividad">Actividad</label>
+            <select id="cActividad">
+              <option value="1.2">Sedentario</option>
+              <option value="1.375">Ligera · 1-3 días</option>
+              <option value="1.55" selected>Moderada · 3-5 días</option>
+              <option value="1.725">Alta · 6-7 días</option>
+              <option value="1.9">Muy alta · doble sesión</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cObjetivo">Objetivo</label>
+            <select id="cObjetivo">
+              <option value="definicion">Perder grasa</option>
+              <option value="mantenimiento" selected>Mantener</option>
+              <option value="volumen">Ganar músculo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="resultado" id="resultadoCalc" aria-live="polite">
+          <div class="caja"><b id="rKcal" style="color:var(--hueso)">—</b><small>kcal / día</small></div>
+          <div class="caja"><b id="rProt" style="color:var(--jade)">—</b><small>proteína</small></div>
+          <div class="caja"><b id="rCarb" style="color:var(--ambar)">—</b><small>carbohidratos</small></div>
+          <div class="caja"><b id="rGrasa" style="color:var(--grasa)">—</b><small>grasas</small></div>
+        </div>
+
+        <p class="aviso">Es una estimación orientativa, no un consejo médico ni nutricional
+          personalizado. Si tienes alguna patología, estás embarazada o sigues un tratamiento,
+          consúltalo con un profesional sanitario antes de cambiar tu alimentación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- despensa ---------------- -->
+  <section class="seccion" id="despensa">
+    <div class="contenedor">
+      <div class="cabecera-sec">
+        <span class="eyebrow">La compra que se hace una vez</span>
+        <h2 class="titulo-sec">DESPENSA ASIÁTICA BÁSICA</h2>
+        <p class="apunte">Con estos ocho productos cubres casi todas las recetas de wok del recetario.
+          Duran meses y son la diferencia entre "salteado de verduras" y "esto sabe a restaurante".</p>
+      </div>
+      <div class="despensa" id="despensaLista"></div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="contenedor" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <span>🥢 <span class="jade">Wok Fit</span> — recetario fitness autocontenido.</span>
+      <span>Los macros son estimaciones por ración; varían según marcas y cortes.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ---------------- modal de receta ---------------- -->
+<div class="velo" id="velo"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" hidden>
+  <div class="modal-cab">
+    <button class="cerrar" id="cerrarModal" aria-label="Cerrar receta">✕</button>
+    <span class="cocina" id="modalCocina"></span>
+    <h2 id="modalTitulo"></h2>
+    <p class="desc" id="modalDesc"></p>
+  </div>
+  <div class="modal-cuerpo" id="modalCuerpo"></div>
+  <div class="modal-pie">
+    <button class="btn btn-fantasma" id="modalFav">☆ Guardar</button>
+    <button class="btn btn-primario" id="modalPlan">+ Añadir al plan</button>
+  </div>
+</div>
+
+<!-- ---------------- panel del plan ---------------- -->
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo" hidden>
+  <div class="panel-cab">
+    <h2 id="panelTitulo">Mi plan</h2>
+    <button class="cerrar" id="cerrarPanel" aria-label="Cerrar panel">✕</button>
+  </div>
+  <div class="pestanas" role="tablist">
+    <button role="tab" id="tabRecetas" aria-selected="true" aria-controls="panelCuerpo">Recetas</button>
+    <button role="tab" id="tabCompra" aria-selected="false" aria-controls="panelCuerpo">Lista de la compra</button>
+  </div>
+  <div class="panel-cuerpo" id="panelCuerpo"></div>
+  <div class="panel-pie">
+    <button class="btn btn-primario" id="copiarLista">📋 Copiar lista de la compra</button>
+    <button class="btn btn-fantasma btn-mini" id="vaciarPlan">Vaciar plan</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================================
+   Wok Fit — datos
+   Macros por ración (estimación). "fuera" = kcal aproximadas del mismo plato
+   pedido en un restaurante / take away, para poder comparar.
+   Grupos de ingrediente: prot | verd | cer | lact | desp | otro
+   Regla del recetario: ninguna receta lleva cerdo ni pica.
+   ========================================================================= */
+
+const COCINAS = {
+  china:      { nombre:'China',      color:'#E4572E' },
+  japonesa:   { nombre:'Japonesa',   color:'#C9184A' },
+  tailandesa: { nombre:'Tailandesa', color:'#2A9D8F' },
+  coreana:    { nombre:'Coreana',    color:'#D62828' },
+  india:      { nombre:'India',      color:'#E9A21B' },
+  mexicana:   { nombre:'Mexicana',   color:'#3A7D44' },
+  vietnamita: { nombre:'Vietnamita', color:'#4361A8' },
+};
+
+const GRUPOS = {
+  prot:'Proteínas',
+  verd:'Verduras y frutas',
+  cer:'Cereales, pasta y legumbres',
+  lact:'Huevos y lácteos',
+  desp:'Despensa asiática',
+  otro:'Especias y varios',
+};
+
+const RECETAS = [
+  {
+    id:'pollo-agridulce', n:'Pollo agridulce al horno', cocina:'china', emoji:'🍍',
+    desc:'El clásico naranja del chino, pero con el pollo horneado en vez de frito y la salsa sin azúcar añadido.',
+    tiempo:35, dif:'Fácil', porciones:2, kcal:420, p:42, c:45, g:8, fuera:780,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','air fryer','meal prep'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Maicena', c:20, u:'g', g:'desp'},
+      {n:'Piña natural', c:150, u:'g', g:'verd'},
+      {n:'Pimiento rojo', c:1, u:'ud', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Kétchup sin azúcar', c:40, u:'g', g:'desp'},
+      {n:'Vinagre de arroz', c:20, u:'ml', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:20, u:'ml', g:'desp'},
+      {n:'Eritritol o edulcorante', c:10, u:'g', g:'desp'},
+      {n:'Aceite de sésamo', c:5, u:'ml', g:'desp'},
+      {n:'Arroz basmati', c:120, u:'g', g:'cer'},
+    ],
+    pasos:[
+      'Corta la pechuga en dados de 3 cm, sálala y rebózala con la clara batida y la maicena. Deja reposar 5 minutos.',
+      'Hornea a 220 °C (o air fryer a 200 °C) durante 15-18 minutos, girando a mitad, hasta que esté dorada y crujiente por fuera.',
+      'Mientras, cuece el arroz basmati y saltea a fuego fuerte pimiento, cebolla y ajo con el aceite de sésamo, 3 minutos.',
+      'Añade la piña en dados. Mezcla kétchup, vinagre, soja y eritritol con 60 ml de agua, vierte y deja espesar 2 minutos.',
+      'Incorpora el pollo fuera del fuego, justo antes de servir, para que no pierda el crujiente. Sirve sobre el arroz.',
+    ],
+    tips:[
+      'En el restaurante el pollo va frito y la salsa lleva azúcar: ahí están las 350 kcal de diferencia.',
+      'Si estás en déficit, cambia el arroz por arroz de coliflor y la ración baja a unas 280 kcal.',
+      'Para meal prep guarda la salsa aparte y júntala al calentar; si no, el rebozado se reblandece.',
+    ],
+  },
+  {
+    id:'ternera-brocoli', n:'Ternera con brócoli', cocina:'china', emoji:'🥦',
+    desc:'Salteado de wok con carne tierna y brócoli al dente. Poca grasa, mucha proteína y listo en 25 minutos.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:380, p:40, c:18, g:16, fuera:690,
+    obj:['definicion','mantenimiento'], prote:'ternera', tags:['alto en proteína','bajo en carbos','one pan'],
+    ing:[
+      {n:'Redondo o contra de ternera', c:350, u:'g', g:'prot'},
+      {n:'Brócoli', c:400, u:'g', g:'verd'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:10, u:'g', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:40, u:'ml', g:'desp'},
+      {n:'Salsa de ostras', c:20, u:'g', g:'desp'},
+      {n:'Maicena', c:8, u:'g', g:'desp'},
+      {n:'Caldo de pollo', c:100, u:'ml', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:10, u:'ml', g:'desp'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Mete la carne 20 minutos en el congelador y córtala en láminas finísimas a contraveta: así queda tierna sin marinados grasos.',
+      'Mezcla soja, salsa de ostras, maicena y caldo en un bol. Reserva.',
+      'Escalda el brócoli 2 minutos en agua hirviendo y córtale la cocción en agua fría para que siga verde y firme.',
+      'Sella la ternera en la sartén muy caliente, 90 segundos sin moverla, y retírala.',
+      'Saltea ajo y jengibre 20 segundos, añade el brócoli, devuelve la carne, vierte la salsa y remueve 1 minuto hasta que brille. Termina con sésamo.',
+    ],
+    tips:[
+      'Sartén muy caliente y por tandas: si amontonas la carne se cuece en su jugo y queda gris y dura.',
+      'El redondo y la contra rondan los 5 g de grasa por 100 g; el entrecot te subiría la receta unas 200 kcal.',
+      'Acompáñalo con noodles de konjac si quieres mantenerlo por debajo de 400 kcal.',
+    ],
+  },
+  {
+    id:'moo-goo-gai-pan', n:'Moo goo gai pan (pollo con setas)', cocina:'china', emoji:'🍄',
+    desc:'Salteado cantonés de pollo sedoso con champiñones y tirabeques. Suave, sin nada de picante y muy ligero.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:340, p:42, c:16, g:12, fuera:640,
+    obj:['definicion','mantenimiento'], prote:'pollo', tags:['alto en proteína','bajo en carbos','one pan'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Champiñones', c:250, u:'g', g:'verd'},
+      {n:'Tirabeques', c:150, u:'g', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Brotes de bambú', c:80, u:'g', g:'desp'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Maicena', c:8, u:'g', g:'desp'},
+      {n:'Caldo de pollo', c:150, u:'ml', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa de ostras', c:15, u:'g', g:'desp'},
+      {n:'Vino de arroz Shaoxing', c:20, u:'ml', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Lamina el pollo fino y mézclalo con la clara, media cucharadita de maicena y una pizca de sal. Esto es el "velveting": 15 minutos y queda sedoso.',
+      'Escáldalo 60 segundos en agua hirviendo con una gota de aceite y escúrrelo. No lo cocines del todo.',
+      'Saltea los champiñones a fuego fuerte 3 minutos sin sal, hasta que se doren y suelten el agua.',
+      'Añade zanahoria, tirabeques, bambú, ajo y jengibre, y saltea 2 minutos más.',
+      'Vierte caldo, soja, ostras y vino de arroz, devuelve el pollo y liga con el resto de la maicena disuelta en agua fría.',
+    ],
+    tips:[
+      'Es el salteado más suave del recetario: ni chile, ni pimienta, ni fermentados fuertes.',
+      'El velveting es lo que diferencia el pollo del restaurante chino del pollo seco de casa. Cuesta cero calorías.',
+      'Los champiñones necesitan sartén muy caliente y espacio: si los amontonas, se cuecen.',
+    ],
+  },
+  {
+    id:'arroz-frito-coliflor', n:'Arroz frito de coliflor con pollo', cocina:'china', emoji:'🍚',
+    desc:'El arroz tres delicias de toda la vida, con coliflor en lugar de arroz: 180 kcal menos por ración.',
+    tiempo:20, dif:'Fácil', porciones:2, kcal:320, p:38, c:16, g:12, fuera:600,
+    obj:['definicion'], prote:'pollo', tags:['alto en proteína','bajo en carbos','one pan','meal prep'],
+    ing:[
+      {n:'Arroz de coliflor', c:500, u:'g', g:'verd'},
+      {n:'Pechuga de pollo', c:300, u:'g', g:'prot'},
+      {n:'Huevo', c:2, u:'ud', g:'lact'},
+      {n:'Guisantes', c:80, u:'g', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:5, u:'g', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Aceite de sésamo', c:5, u:'ml', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:5, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Escurre bien el arroz de coliflor apretándolo con papel de cocina: la humedad es lo que lo convierte en puré.',
+      'Cuaja los huevos batidos en la sartén, córtalos en tiras y reserva.',
+      'Dora el pollo en dados 5 minutos y retíralo.',
+      'A fuego fuerte, saltea ajo, jengibre, zanahoria y guisantes 2 minutos. Añade la coliflor y deja que se tueste 4 minutos removiendo poco.',
+      'Devuelve pollo y huevo, añade soja, aceite de sésamo y cebolleta. Un minuto más y fuera.',
+    ],
+    tips:[
+      'Si estás en volumen, usa 150 g de arroz cocido en lugar de la coliflor: suma unas 200 kcal y 45 g de carbos.',
+      'Es la receta perfecta para vaciar la nevera: cualquier verdura firme funciona.',
+      'Aguanta 3 días en nevera y se recalienta bien en sartén, no en microondas.',
+    ],
+  },
+  {
+    id:'pollo-naranja', n:'Pollo crujiente a la naranja', cocina:'china', emoji:'🍊',
+    desc:'Crujiente y cítrico, hecho en air fryer. El del take away se va a 900 kcal; este se queda en 430.',
+    tiempo:30, dif:'Media', porciones:2, kcal:430, p:45, c:34, g:12, fuera:900,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','air fryer','meal prep'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Maicena', c:25, u:'g', g:'desp'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Naranja', c:2, u:'ud', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Vinagre de arroz', c:20, u:'ml', g:'desp'},
+      {n:'Eritritol o edulcorante', c:15, u:'g', g:'desp'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
+      {n:'Caldo de pollo', c:120, u:'ml', g:'desp'},
+      {n:'Brócoli', c:200, u:'g', g:'verd'},
+      {n:'Arroz basmati', c:100, u:'g', g:'cer'},
+      {n:'Aceite en spray', c:5, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Trocea el pollo, mézclalo con la clara y rebózalo en maicena hasta que quede seco al tacto.',
+      'Air fryer a 200 °C, 14 minutos, con un golpe de spray de aceite y agitando el cesto a mitad. En horno: 220 °C, 20 minutos.',
+      'Cuece el arroz y escalda el brócoli 3 minutos.',
+      'Ralla la piel de una naranja y exprime las dos. Sofríe ajo y jengibre 30 segundos, añade el zumo, la soja, el vinagre, el eritritol y el caldo, y reduce 4-5 minutos hasta que napé la cuchara.',
+      'Añade la ralladura fuera del fuego, rebosa el pollo en la salsa 30 segundos y sirve con el arroz y el brócoli.',
+    ],
+    tips:[
+      'La maicena en seco (no en masa líquida) es lo que da el crujiente sin fritura.',
+      'La ralladura siempre al final: si la hierves, amarga.',
+      'Dobla la salsa y guárdala: sirve igual para el tofu o para las gambas.',
+    ],
+  },
+  {
+    id:'chow-mein-gambas', n:'Chow mein de gambas', cocina:'china', emoji:'🍜',
+    desc:'Noodles salteados con gambas y mucha verdura. Rápido, saciante y con 34 g de proteína por plato.',
+    tiempo:20, dif:'Fácil', porciones:2, kcal:400, p:34, c:48, g:8, fuera:720,
+    obj:['mantenimiento','volumen'], prote:'marisco', tags:['one pan','meal prep'],
+    ing:[
+      {n:'Noodles integrales', c:140, u:'g', g:'cer'},
+      {n:'Gambas peladas', c:300, u:'g', g:'prot'},
+      {n:'Col china o repollo', c:200, u:'g', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Brotes de soja', c:100, u:'g', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa de ostras', c:15, u:'g', g:'desp'},
+      {n:'Aceite de sésamo', c:5, u:'ml', g:'desp'},
+      {n:'Pimienta blanca', c:1, u:'g', g:'otro'},
+    ],
+    pasos:[
+      'Cuece los noodles un minuto menos de lo que diga el paquete y enfríalos bajo el grifo para que no se peguen.',
+      'Saltea las gambas 90 segundos a fuego fuerte y retíralas: si se pasan, se vuelven de goma.',
+      'Con la sartén al máximo, saltea ajo, zanahoria en juliana y col 3 minutos.',
+      'Añade los noodles, la soja, la salsa de ostras y la pimienta blanca. Remueve un minuto sin miedo.',
+      'Devuelve las gambas, añade brotes de soja y cebolleta, aceite de sésamo y sirve al momento.',
+    ],
+    tips:[
+      'La pimienta blanca da el sabor "a chino" que casi nadie identifica; aromatiza, no pica. Si te molesta, déjala fuera.',
+      'Los brotes de soja al final: 30 segundos bastan para que sigan crujiendo.',
+      'Con noodles de konjac en vez de trigo, la ración baja a unas 230 kcal.',
+    ],
+  },
+  {
+    id:'dumplings-vapor', n:'Dumplings de pollo al vapor', cocina:'china', emoji:'🥟',
+    desc:'Al vapor, con pollo picado y col china. Ocho dumplings por ración y ni rastro de fritura.',
+    tiempo:40, dif:'Media', porciones:3, kcal:290, p:28, c:30, g:6, fuera:520,
+    obj:['definicion','mantenimiento'], prote:'pollo', tags:['meal prep','al vapor'],
+    ing:[
+      {n:'Obleas para gyoza', c:24, u:'ud', g:'cer'},
+      {n:'Pechuga de pollo picada', c:350, u:'g', g:'prot'},
+      {n:'Col china', c:200, u:'g', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
+      {n:'Ajo', c:1, u:'dientes', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:20, u:'ml', g:'desp'},
+      {n:'Aceite de sésamo', c:5, u:'ml', g:'desp'},
+      {n:'Vinagre de arroz (para mojar)', c:20, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Pica la col muy fina, sálala y déjala 10 minutos. Después escúrrela apretando fuerte: si suelta agua dentro, el dumpling se rompe.',
+      'Mezcla el pollo con la col, cebolleta, jengibre, ajo, soja y aceite de sésamo hasta que ligue.',
+      'Pon una cucharadita en cada oblea, moja el borde con agua y cierra haciendo pliegues o simplemente en media luna.',
+      'Cuece al vapor 8-10 minutos sobre papel de horno agujereado o en vaporera de bambú.',
+      'Sirve con una salsita de vinagre de arroz, soja y unas gotas de aceite de sésamo.',
+    ],
+    tips:[
+      'Congélalos crudos en bandeja separados y luego en bolsa: van del congelador al vapor sin descongelar (2 minutos más).',
+      'Al vapor en vez de fritos son unas 230 kcal menos por ración.',
+      'La pechuga picada queda seca si te pasas de cocción; 10 minutos son suficientes.',
+    ],
+  },
+  {
+    id:'chop-suey-tofu', n:'Chop suey de tofu y verduras', cocina:'china', emoji:'🥬',
+    desc:'Verdura crujiente y tofu dorado en salsa suave de soja y hoisin. Vegetariano y con 30 g de proteína.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:330, p:30, c:22, g:13, fuera:600,
+    obj:['definicion','mantenimiento'], prote:'vegetal', tags:['vegetariana','bajo en carbos','one pan'],
+    ing:[
+      {n:'Tofu firme', c:400, u:'g', g:'prot'},
+      {n:'Col china', c:200, u:'g', g:'verd'},
+      {n:'Apio', c:2, u:'ud', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Champiñones', c:150, u:'g', g:'verd'},
+      {n:'Brotes de soja', c:100, u:'g', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
+      {n:'Caldo de verduras', c:150, u:'ml', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa hoisin', c:15, u:'g', g:'desp'},
+      {n:'Maicena', c:8, u:'g', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Prensa el tofu 15 minutos con un peso encima para que suelte agua, y córtalo en dados de 2 cm.',
+      'Dóralo en la sartén sin tocarlo hasta que forme costra por dos caras, y retíralo.',
+      'Saltea a fuego fuerte apio, zanahoria y champiñones 3 minutos; añade col, ajo y jengibre 2 minutos más.',
+      'Vierte caldo, soja y hoisin, y liga con la maicena disuelta en agua fría.',
+      'Devuelve el tofu, añade los brotes de soja 30 segundos y termina con el sésamo.',
+    ],
+    tips:[
+      'El tofu solo se dora si está seco: prensarlo es el paso que no te puedes saltar.',
+      'El hoisin es dulce, no pica; da el punto de "salsa de restaurante" sin una gota de chile.',
+      'Con 300 g de pechuga en lugar del tofu sube a 42 g de proteína por ración.',
+    ],
+  },
+  {
+    id:'sopa-maiz-pollo', n:'Sopa china de maíz y pollo', cocina:'china', emoji:'🌽',
+    desc:'Cremosa sin nata, con hebras de huevo. 200 kcal y 22 g de proteína: el primer plato ideal en déficit.',
+    tiempo:20, dif:'Fácil', porciones:2, kcal:200, p:22, c:20, g:4, fuera:340,
+    obj:['definicion'], prote:'pollo', tags:['bajo en calorías','one pan','reconfortante'],
+    ing:[
+      {n:'Caldo de pollo', c:700, u:'ml', g:'desp'},
+      {n:'Pechuga de pollo', c:200, u:'g', g:'prot'},
+      {n:'Maíz dulce', c:150, u:'g', g:'verd'},
+      {n:'Huevo', c:1, u:'ud', g:'lact'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
+      {n:'Maicena', c:12, u:'g', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
+      {n:'Aceite de sésamo', c:3, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Lleva el caldo a hervor suave con el jengibre en láminas.',
+      'Pocha la pechuga entera 10 minutos, sácala y desmenúzala con dos tenedores.',
+      'Tritura la mitad del maíz y devuélvelo a la olla con el resto en grano: esa es toda la cremosidad, sin nata.',
+      'Liga con la maicena disuelta en agua fría y deja que espese 2 minutos.',
+      'Con la sopa girando en remolino, vierte el huevo batido en hilo fino. Termina con soja, cebolleta y el aceite de sésamo.',
+    ],
+    tips:[
+      'El truco del remolino: si echas el huevo de golpe, se cuaja en bloques en vez de en hebras.',
+      'Duplica cantidades: aguanta 4 días en nevera y se recalienta perfecta.',
+      'Un poco de maíz triturado espesa más que la maicena y no suma casi nada.',
+    ],
+  },
+  {
+    id:'pollo-anacardos', n:'Pollo con anacardos', cocina:'china', emoji:'🥜',
+    desc:'Salteado dulce y crujiente. Los anacardos aportan grasa buena, pero pesados con báscula.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:440, p:44, c:24, g:19, fuera:800,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','one pan'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Anacardos tostados sin sal', c:40, u:'g', g:'desp'},
+      {n:'Pimiento rojo', c:1, u:'ud', g:'verd'},
+      {n:'Calabacín', c:1, u:'ud', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa de ostras', c:15, u:'g', g:'desp'},
+      {n:'Maicena', c:6, u:'g', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Corta el pollo en dados y márcalo 5 minutos a fuego fuerte. Retíralo cuando esté dorado pero jugoso.',
+      'Saltea cebolla, pimiento y calabacín 4 minutos: tienen que quedar con mordida.',
+      'Añade ajo y jengibre 30 segundos, lo justo para que suelten aroma sin quemarse.',
+      'Mezcla soja, ostras, maicena y 80 ml de agua, vierte y deja espesar 1 minuto.',
+      'Devuelve el pollo, añade los anacardos fuera del fuego y remueve.',
+    ],
+    tips:[
+      '40 g de anacardos son unas 230 kcal. Pésalos: es el error clásico de esta receta.',
+      'Tuéstalos en seco un minuto antes de usarlos y ganan muchísimo sabor.',
+      'Sin arroz es un plato bajo en carbos perfectamente completo.',
+    ],
+  },
+  {
+    id:'pollo-limon', n:'Pollo al limón cantonés', cocina:'china', emoji:'🍋',
+    desc:'La salsa amarilla del chino, hecha con zumo de limón de verdad y sin azúcar. Pollo crujiente al horno.',
+    tiempo:30, dif:'Fácil', porciones:2, kcal:400, p:44, c:32, g:9, fuera:760,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','air fryer','meal prep'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Maicena', c:20, u:'g', g:'desp'},
+      {n:'Limón', c:2, u:'ud', g:'verd'},
+      {n:'Caldo de pollo', c:150, u:'ml', g:'desp'},
+      {n:'Eritritol o edulcorante', c:15, u:'g', g:'desp'},
+      {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
+      {n:'Brócoli', c:200, u:'g', g:'verd'},
+      {n:'Arroz basmati', c:100, u:'g', g:'cer'},
+      {n:'Aceite en spray', c:5, u:'ml', g:'desp'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Abre las pechugas en filetes, pásalas por clara y maicena y hornéalas a 220 °C (o air fryer 200 °C) 15 minutos.',
+      'Cuece el arroz y escalda el brócoli 3 minutos.',
+      'Sofríe ajo y jengibre 30 segundos, añade el caldo, el zumo de los dos limones, el eritritol y la soja.',
+      'Reduce 4 minutos y liga con una cucharadita de maicena disuelta en agua fría hasta que la salsa brille.',
+      'Corta el pollo en tiras, nápalo con la salsa, ralla un poco de piel de limón por encima y termina con el sésamo.',
+    ],
+    tips:[
+      'La salsa de limón del restaurante lleva colorante y mucho azúcar; con eritritol y ralladura sabe igual.',
+      'Napa el pollo justo al servir para que aguante el crujiente.',
+      'Frío al día siguiente está buenísimo en ensalada; guarda la salsa aparte.',
+    ],
+  },
+  {
+    id:'gambas-ajo-judias', n:'Gambas al wok con judías verdes', cocina:'china', emoji:'🍤',
+    desc:'Quince minutos, una sartén, 260 kcal. La receta a la que volver cuando no tienes ni tiempo ni ganas.',
+    tiempo:15, dif:'Fácil', porciones:2, kcal:260, p:34, c:12, g:8, fuera:480,
+    obj:['definicion'], prote:'marisco', tags:['bajo en calorías','bajo en carbos','one pan','15 min'],
+    ing:[
+      {n:'Gambas peladas', c:350, u:'g', g:'prot'},
+      {n:'Judías verdes', c:300, u:'g', g:'verd'},
+      {n:'Ajo', c:5, u:'dientes', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:20, u:'ml', g:'desp'},
+      {n:'Vino de arroz Shaoxing', c:20, u:'ml', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Escalda las judías 4 minutos y sécalas bien; también puedes asarlas 8 minutos en air fryer.',
+      'Dora el ajo laminado en el aceite a fuego medio, sin que se queme: es todo el sabor del plato.',
+      'Sube el fuego al máximo y saltea las gambas 90 segundos por cada lado.',
+      'Añade las judías, el vino de arroz y la soja. Deja que evapore 1 minuto.',
+      'Termina con la cebolleta y el sésamo, y sirve inmediatamente.',
+    ],
+    tips:[
+      'Gambas congeladas: descongélalas y sécalas bien o soltarán agua y se cocerán en vez de saltearse.',
+      'Con 100 g de arroz cocido se convierte en una comida completa de unas 390 kcal.',
+      'Las judías con la piel tostada y arrugada son las de los restaurantes de verdad: fuego fuerte y paciencia.',
+    ],
+  },
+  {
+    id:'poke-salmon', n:'Poke bowl de salmón', cocina:'japonesa', emoji:'🍣',
+    desc:'Salmón crudo, arroz avinagrado y edamame, con una crema suave de yogur y miso en vez de mayonesa.',
+    tiempo:20, dif:'Fácil', porciones:2, kcal:480, p:36, c:46, g:16, fuera:700,
+    obj:['mantenimiento','volumen'], prote:'pescado', tags:['sin cocinar','omega 3','meal prep'],
+    ing:[
+      {n:'Salmón fresco (congelado 48 h antes)', c:300, u:'g', g:'prot'},
+      {n:'Arroz para sushi', c:120, u:'g', g:'cer'},
+      {n:'Edamame', c:100, u:'g', g:'verd'},
+      {n:'Pepino', c:1, u:'ud', g:'verd'},
+      {n:'Aguacate', c:60, u:'g', g:'verd'},
+      {n:'Cebolleta', c:1, u:'ud', g:'verd'},
+      {n:'Alga nori', c:2, u:'hojas', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Vinagre de arroz', c:20, u:'ml', g:'desp'},
+      {n:'Pasta de miso', c:10, u:'g', g:'desp'},
+      {n:'Yogur griego 0%', c:40, u:'g', g:'lact'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Congela el salmón 48 horas a -18 °C antes de consumirlo crudo. Es obligatorio para prevenir el anisakis.',
+      'Cuece el arroz, y aún caliente mézclalo con el vinagre de arroz y una pizca de sal. Deja templar.',
+      'Corta el salmón en dados de 2 cm y macéralo 10 minutos con la soja y la mitad del sésamo.',
+      'Mezcla el yogur griego con el miso y unas gotas de agua: crema untuosa, suave y con un 90 % menos de grasa que la mayonesa.',
+      'Monta el bol: arroz, salmón, edamame, pepino, aguacate, nori en tiras, cebolleta, la crema y el resto del sésamo.',
+    ],
+    tips:[
+      'Si no te fías del pescado crudo, hazlo con salmón a la plancha o con atún en conserva al natural.',
+      'El aguacate es la mitad de la grasa del plato: 60 g es una ración razonable, no medio aguacate grande.',
+      'La crema de yogur y miso sirve para todo: bowls, wraps y verduras al horno.',
+    ],
+  },
+  {
+    id:'ramen-fitness', n:'Ramen de pollo fitness', cocina:'japonesa', emoji:'🍜',
+    desc:'Caldo miso con pollo, huevo y noodles. El del restaurante ronda las 950 kcal; este, 450.',
+    tiempo:30, dif:'Media', porciones:2, kcal:450, p:42, c:45, g:10, fuera:950,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','one pan','reconfortante'],
+    ing:[
+      {n:'Caldo de pollo desgrasado', c:800, u:'ml', g:'desp'},
+      {n:'Pechuga o contramuslo de pollo', c:350, u:'g', g:'prot'},
+      {n:'Noodles de ramen', c:120, u:'g', g:'cer'},
+      {n:'Huevo', c:2, u:'ud', g:'lact'},
+      {n:'Pasta de miso', c:30, u:'g', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Setas shiitake', c:100, u:'g', g:'verd'},
+      {n:'Espinacas', c:100, u:'g', g:'verd'},
+      {n:'Maíz dulce', c:60, u:'g', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
+      {n:'Aceite de sésamo', c:5, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Cuece los huevos 6 minutos y medio exactos y enfríalos en agua con hielo: yema cremosa, la del ramen de verdad.',
+      'Infusiona el caldo con ajo, jengibre y las setas 10 minutos a fuego suave.',
+      'Cuece el pollo en ese caldo 12 minutos, sácalo y desmenúzalo o fetéalo.',
+      'Disuelve el miso en un cazo con un poco de caldo caliente y devuélvelo a la olla. Nunca lo hiervas: pierde sabor.',
+      'Cuece los noodles aparte, monta el bol con caldo, noodles, pollo, huevo, espinacas, maíz y cebolleta, y remata con el aceite de sésamo.',
+    ],
+    tips:[
+      'Los noodles siempre aparte: si los cueces en el caldo, lo enturbian y absorben todo el líquido.',
+      'El ramen de restaurante se monta sobre caldo graso y carne grasa; con pollo y caldo desgrasado ahorras unas 500 kcal.',
+      'Un chorro de vinagre de arroz al final levanta el caldo entero.',
+    ],
+  },
+  {
+    id:'katsu-curry', n:'Katsu curry de pollo al horno', cocina:'japonesa', emoji:'🍛',
+    desc:'Empanado con panko al horno y curry japonés casero, suave y sin el roux industrial lleno de grasa.',
+    tiempo:40, dif:'Media', porciones:2, kcal:470, p:44, c:48, g:11, fuera:880,
+    obj:['volumen','mantenimiento'], prote:'pollo', tags:['alto en proteína','al horno','reconfortante'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Panko', c:40, u:'g', g:'cer'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Harina', c:15, u:'g', g:'cer'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Manzana', c:60, u:'g', g:'verd'},
+      {n:'Curry suave en polvo', c:10, u:'g', g:'otro'},
+      {n:'Maicena', c:10, u:'g', g:'desp'},
+      {n:'Caldo de pollo', c:400, u:'ml', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
+      {n:'Arroz basmati', c:100, u:'g', g:'cer'},
+    ],
+    pasos:[
+      'Tuesta el panko en seco en una sartén hasta que esté dorado: así queda crujiente en el horno sin freír.',
+      'Abre las pechugas en filetes gruesos, pásalas por harina, clara y panko tostado.',
+      'Hornea a 200 °C durante 18-20 minutos sobre rejilla.',
+      'Para el curry, pocha cebolla y zanahoria 8 minutos, añade la manzana rallada y el curry en polvo, y tuesta 1 minuto.',
+      'Añade el caldo y la soja, cuece 10 minutos, tritura y liga con la maicena. Sirve el pollo cortado sobre arroz con la salsa.',
+    ],
+    tips:[
+      'Usa curry japonés suave (o curry en polvo normal): el sabor va por las especias dulces, no por el picante.',
+      'La manzana rallada aporta el dulzor que en el bloque de curry industrial viene de azúcar y grasa de palma.',
+      'La salsa se congela perfectamente en raciones.',
+    ],
+  },
+  {
+    id:'teriyaki-pollo', n:'Pollo teriyaki con arroz de coliflor', cocina:'japonesa', emoji:'🍢',
+    desc:'Salsa teriyaki casera sin azúcar, lacada sobre contramuslo. 44 g de proteína en 360 kcal.',
+    tiempo:20, dif:'Fácil', porciones:2, kcal:360, p:44, c:22, g:9, fuera:680,
+    obj:['definicion','mantenimiento'], prote:'pollo', tags:['alto en proteína','bajo en carbos','15 min'],
+    ing:[
+      {n:'Contramuslo de pollo sin piel', c:400, u:'g', g:'prot'},
+      {n:'Salsa de soja baja en sodio', c:40, u:'ml', g:'desp'},
+      {n:'Vino de arroz Shaoxing', c:30, u:'ml', g:'desp'},
+      {n:'Eritritol o edulcorante', c:15, u:'g', g:'desp'},
+      {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
+      {n:'Ajo', c:1, u:'dientes', g:'verd'},
+      {n:'Maicena', c:5, u:'g', g:'desp'},
+      {n:'Arroz de coliflor', c:400, u:'g', g:'verd'},
+      {n:'Brócoli', c:200, u:'g', g:'verd'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Mezcla soja, vino de arroz, eritritol, jengibre y ajo rallados: esa es la teriyaki, sin azúcar y en 30 segundos.',
+      'Marca el pollo en la sartén 4 minutos por cada lado, empezando por la parte más bonita.',
+      'Vierte la salsa, baja el fuego y deja reducir 3-4 minutos girando la carne para que se lacque.',
+      'Liga con la maicena disuelta en un poco de agua si la quieres más densa.',
+      'Saltea el arroz de coliflor y el brócoli 4 minutos aparte y sirve con el pollo laminado y el sésamo.',
+    ],
+    tips:[
+      'El contramuslo tiene más sabor y aguanta mejor el lacado que la pechuga, con solo 3 g más de grasa por ración.',
+      'Con arroz blanco en lugar de coliflor, súmale unas 180 kcal y pasa a ser una comida de volumen.',
+      'Dobla la salsa y guárdala en la nevera: aguanta dos semanas.',
+    ],
+  },
+  {
+    id:'pad-thai', n:'Pad thai fitness', cocina:'tailandesa', emoji:'🍤',
+    desc:'Fideos de arroz con gambas, tofu y huevo. Salsa de tamarindo sin el azúcar del puesto callejero.',
+    tiempo:25, dif:'Media', porciones:2, kcal:470, p:38, c:52, g:11, fuera:900,
+    obj:['volumen','mantenimiento'], prote:'marisco', tags:['one pan','alto en proteína'],
+    ing:[
+      {n:'Fideos de arroz', c:120, u:'g', g:'cer'},
+      {n:'Gambas peladas', c:250, u:'g', g:'prot'},
+      {n:'Tofu firme', c:100, u:'g', g:'prot'},
+      {n:'Huevo', c:2, u:'ud', g:'lact'},
+      {n:'Brotes de soja', c:150, u:'g', g:'verd'},
+      {n:'Cebolleta', c:3, u:'ud', g:'verd'},
+      {n:'Cacahuetes tostados sin sal', c:20, u:'g', g:'desp'},
+      {n:'Salsa de pescado', c:25, u:'ml', g:'desp'},
+      {n:'Pasta de tamarindo', c:25, u:'g', g:'desp'},
+      {n:'Eritritol o edulcorante', c:10, u:'g', g:'desp'},
+      {n:'Lima', c:1, u:'ud', g:'verd'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+    ],
+    pasos:[
+      'Hidrata los fideos en agua caliente (no hirviendo) 8 minutos, hasta que estén flexibles pero firmes. Escúrrelos.',
+      'Mezcla tamarindo, salsa de pescado, eritritol y 40 ml de agua: esa es toda la salsa.',
+      'Dora el tofu en dados 3 minutos, añade las gambas 90 segundos y retira ambos.',
+      'Cuaja los huevos en la misma sartén, rómpelos, añade los fideos y la salsa y saltea 2 minutos a fuego fuerte.',
+      'Devuelve gambas y tofu, añade los brotes de soja y la cebolleta 30 segundos, y sirve con los cacahuetes y la lima.',
+    ],
+    tips:[
+      'El pad thai de la calle lleva 3-4 cucharadas de azúcar de palma por ración. Ahí están las 400 kcal que te ahorras.',
+      'No cuezas los fideos: si los hierves acabarás con un bloque pegado.',
+      'La lima al final no es decoración; sin ella la salsa se queda plana.',
+    ],
+  },
+  {
+    id:'pad-see-ew', n:'Pad see ew de ternera', cocina:'tailandesa', emoji:'🍲',
+    desc:'Fideos anchos salteados con ternera, brócoli y huevo en salsa de soja dulce. Ahumado y nada picante.',
+    tiempo:25, dif:'Media', porciones:2, kcal:450, p:38, c:50, g:11, fuera:850,
+    obj:['volumen','mantenimiento'], prote:'ternera', tags:['alto en proteína','one pan'],
+    ing:[
+      {n:'Fideos de arroz anchos', c:130, u:'g', g:'cer'},
+      {n:'Tapa o redondo de ternera', c:300, u:'g', g:'prot'},
+      {n:'Brócoli', c:250, u:'g', g:'verd'},
+      {n:'Huevo', c:2, u:'ud', g:'lact'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa de soja oscura', c:15, u:'ml', g:'desp'},
+      {n:'Salsa de ostras', c:25, u:'g', g:'desp'},
+      {n:'Eritritol o edulcorante', c:8, u:'g', g:'desp'},
+      {n:'Vinagre de arroz', c:10, u:'ml', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+      {n:'Pimienta blanca', c:1, u:'g', g:'otro'},
+    ],
+    pasos:[
+      'Hidrata los fideos anchos según el paquete y sepáralos con las manos untadas en una gota de aceite.',
+      'Mezcla las dos sojas, la salsa de ostras, el eritritol y el vinagre.',
+      'Sella la ternera laminada 90 segundos a fuego máximo y retírala.',
+      'Saltea el ajo y el brócoli 3 minutos con un par de cucharadas de agua para que se cocine al vapor.',
+      'Aparta a un lado, cuaja los huevos, añade los fideos y la salsa y saltea 2 minutos sin remover mucho: buscas que se tuesten. Devuelve la carne y termina con pimienta blanca.',
+    ],
+    tips:[
+      'Es el plato tailandés para quien no quiere picante: aquí no entra ni una guindilla.',
+      'La soja oscura es la que da el color caramelo; sala poco, tiñe mucho.',
+      'Remueve poco y con la sartén al máximo: el punto ahumado sale del contacto con el metal caliente.',
+    ],
+  },
+  {
+    id:'bibimbap', n:'Bibimbap fitness', cocina:'coreana', emoji:'🍲',
+    desc:'Bol coreano de arroz integral con ternera magra, verduras salteadas por separado y salsa suave de soja y sésamo.',
+    tiempo:35, dif:'Media', porciones:2, kcal:460, p:40, c:48, g:12, fuera:750,
+    obj:['volumen','mantenimiento'], prote:'ternera', tags:['alto en proteína','meal prep'],
+    ing:[
+      {n:'Arroz integral', c:120, u:'g', g:'cer'},
+      {n:'Ternera magra picada', c:300, u:'g', g:'prot'},
+      {n:'Espinacas', c:150, u:'g', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Calabacín', c:1, u:'ud', g:'verd'},
+      {n:'Champiñones', c:100, u:'g', g:'verd'},
+      {n:'Brotes de soja', c:100, u:'g', g:'verd'},
+      {n:'Huevo', c:2, u:'ud', g:'lact'},
+      {n:'Salsa hoisin', c:25, u:'g', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:25, u:'ml', g:'desp'},
+      {n:'Aceite de sésamo', c:8, u:'ml', g:'desp'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Cuece el arroz integral. Mientras, saltea la carne con ajo y la mitad de la soja hasta que se dore.',
+      'Saltea cada verdura por separado 2 minutos con una gota de aceite de sésamo y una pizca de sal. Sí, por separado: es lo que hace el plato.',
+      'Escalda las espinacas 30 segundos, escúrrelas apretando y alíñalas con ajo y sésamo.',
+      'Mezcla el hoisin con el resto de la soja y unas gotas de aceite de sésamo: esa es la salsa, dulce y sin picante.',
+      'Fríe los huevos con la yema líquida y monta el bol: arroz al fondo, montoncitos de verdura y carne alrededor, huevo en el centro y la salsa al gusto. Se mezcla todo antes de comer.',
+    ],
+    tips:[
+      'El bibimbap tradicional se sirve con gochujang, que pica: la salsa de hoisin y soja cumple el mismo papel sin nada de chile.',
+      'Es la mejor receta de meal prep del recetario: monta los táperes fríos y añade el huevo al momento.',
+      'Con arroz de coliflor en la mitad del arroz bajas unas 120 kcal sin perder volumen de plato.',
+    ],
+  },
+  {
+    id:'bulgogi', n:'Bulgogi de ternera', cocina:'coreana', emoji:'🥩',
+    desc:'Ternera marinada en pera y soja, hecha a fuego fuerte y servida en hojas de lechuga. Dulce, no picante.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:400, p:42, c:20, g:16, fuera:720,
+    obj:['definicion','mantenimiento'], prote:'ternera', tags:['alto en proteína','bajo en carbos'],
+    ing:[
+      {n:'Tapa o redondo de ternera', c:350, u:'g', g:'prot'},
+      {n:'Pera', c:80, u:'g', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:40, u:'ml', g:'desp'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
+      {n:'Aceite de sésamo', c:8, u:'ml', g:'desp'},
+      {n:'Eritritol o edulcorante', c:10, u:'g', g:'desp'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Hojas de lechuga', c:6, u:'ud', g:'verd'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Ralla la pera y mézclala con soja, ajo, jengibre, aceite de sésamo y eritritol. Las enzimas de la pera ablandan la carne.',
+      'Corta la ternera en láminas muy finas (más fácil si la congelas 20 minutos) y marina de 30 minutos a 4 horas.',
+      'Sartén o plancha al máximo. Saltea la carne por tandas, 2 minutos, sin amontonar.',
+      'Añade la cebolla en juliana los últimos 2 minutos.',
+      'Sirve con la cebolleta y el sésamo, y móntalo en hojas de lechuga a modo de taco.',
+    ],
+    tips:[
+      'No marines más de 4 horas: la pera puede dejar la carne con textura harinosa.',
+      'En hoja de lechuga en vez de con arroz, la comida entera se queda en 400 kcal.',
+      'Vale igual con contramuslo de pollo o con pavo.',
+    ],
+  },
+  {
+    id:'butter-chicken', n:'Butter chicken proteico', cocina:'india', emoji:'🍛',
+    desc:'Cremoso y especiado pero sin picante: la untuosidad viene del yogur griego y la leche evaporada, no de la nata.',
+    tiempo:35, dif:'Media', porciones:3, kcal:420, p:45, c:18, g:18, fuera:850,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','reconfortante','meal prep'],
+    ing:[
+      {n:'Contramuslo de pollo sin piel', c:600, u:'g', g:'prot'},
+      {n:'Yogur griego 0%', c:200, u:'g', g:'lact'},
+      {n:'Tomate triturado', c:400, u:'g', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Ajo', c:4, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:12, u:'g', g:'verd'},
+      {n:'Garam masala', c:8, u:'g', g:'otro'},
+      {n:'Comino molido', c:4, u:'g', g:'otro'},
+      {n:'Pimentón dulce', c:4, u:'g', g:'otro'},
+      {n:'Cúrcuma', c:3, u:'g', g:'otro'},
+      {n:'Leche evaporada desnatada', c:100, u:'ml', g:'lact'},
+      {n:'Mantequilla', c:15, u:'g', g:'lact'},
+      {n:'Anacardos tostados sin sal', c:20, u:'g', g:'desp'},
+    ],
+    pasos:[
+      'Marina el pollo troceado con la mitad del yogur, ajo, jengibre y la mitad de las especias, mínimo 30 minutos.',
+      'Ásalo en el horno a 220 °C, 15 minutos, o dóralo en sartén: buscas puntos tostados, es donde está el sabor.',
+      'Pocha la cebolla con la mantequilla, añade el resto de especias y tuéstalas 1 minuto.',
+      'Incorpora el tomate y los anacardos, cuece 10 minutos y tritura hasta obtener una salsa fina.',
+      'Añade la leche evaporada, el resto del yogur fuera del fuego (para que no corte) y el pollo. Calienta 3 minutos sin hervir.',
+    ],
+    tips:[
+      'Usa pimentón dulce, nunca picante: da el color rojo sin que pique nada.',
+      'La receta original lleva 200 ml de nata y 60 g de mantequilla: ahí están las 430 kcal de diferencia.',
+      'El yogur siempre fuera del fuego o se corta y arruina la textura.',
+    ],
+  },
+  {
+    id:'dal-lentejas', n:'Dal de lentejas rojas y tofu', cocina:'india', emoji:'🍲',
+    desc:'Vegetariano, barato y con 24 g de proteína. Se hace en una olla y aguanta media semana.',
+    tiempo:30, dif:'Fácil', porciones:3, kcal:330, p:24, c:42, g:6, fuera:520,
+    obj:['definicion','mantenimiento'], prote:'vegetal', tags:['vegetariana','meal prep','one pan','económica'],
+    ing:[
+      {n:'Lentejas rojas', c:220, u:'g', g:'cer'},
+      {n:'Tofu firme', c:200, u:'g', g:'prot'},
+      {n:'Tomate', c:2, u:'ud', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Jengibre fresco', c:10, u:'g', g:'verd'},
+      {n:'Comino molido', c:4, u:'g', g:'otro'},
+      {n:'Cúrcuma', c:3, u:'g', g:'otro'},
+      {n:'Garam masala', c:5, u:'g', g:'otro'},
+      {n:'Espinacas', c:150, u:'g', g:'verd'},
+      {n:'Leche de coco light', c:100, u:'ml', g:'desp'},
+      {n:'Cilantro fresco', c:10, u:'g', g:'verd'},
+    ],
+    pasos:[
+      'Enjuaga las lentejas rojas hasta que el agua salga clara.',
+      'Pocha cebolla, ajo y jengibre 5 minutos, añade las especias y tuéstalas 1 minuto.',
+      'Añade el tomate picado, las lentejas y 700 ml de agua. Cuece 15-18 minutos hasta que se deshagan.',
+      'Dora el tofu en dados aparte hasta que esté crujiente e incorpóralo al final para que no se ablande.',
+      'Añade las espinacas y la leche de coco, un par de minutos más, y termina con cilantro fresco.',
+    ],
+    tips:[
+      'Espesa al enfriar: guarda un poco de agua caliente para aflojarla al recalentar.',
+      'Un tadka final (comino y semillas de mostaza fritos 30 segundos en una cucharadita de aceite) la transforma, y no pica.',
+      'Sale a menos de 1,50 € la ración y se congela sin problema.',
+    ],
+  },
+  {
+    id:'burrito-pollo-lima', n:'Burrito bowl de pollo a la lima', cocina:'mexicana', emoji:'🌯',
+    desc:'Pollo marinado en lima, ajo y comino con arroz, frijoles y crema de yogur. Sabroso sin nada de chile.',
+    tiempo:30, dif:'Fácil', porciones:2, kcal:460, p:44, c:45, g:11, fuera:880,
+    obj:['volumen','mantenimiento'], prote:'pollo', tags:['alto en proteína','meal prep'],
+    ing:[
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Lima', c:2, u:'ud', g:'verd'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Comino molido', c:3, u:'g', g:'otro'},
+      {n:'Orégano seco', c:2, u:'g', g:'otro'},
+      {n:'Pimentón dulce', c:6, u:'g', g:'otro'},
+      {n:'Arroz integral', c:100, u:'g', g:'cer'},
+      {n:'Frijoles negros cocidos', c:150, u:'g', g:'cer'},
+      {n:'Maíz dulce', c:80, u:'g', g:'verd'},
+      {n:'Lechuga', c:100, u:'g', g:'verd'},
+      {n:'Tomate', c:1, u:'ud', g:'verd'},
+      {n:'Aguacate', c:60, u:'g', g:'verd'},
+      {n:'Cilantro fresco', c:10, u:'g', g:'verd'},
+      {n:'Yogur griego 0%', c:60, u:'g', g:'lact'},
+    ],
+    pasos:[
+      'Marina el pollo en tiras con el zumo de una lima, el ajo picado, el comino, el orégano y el pimentón, 20 minutos.',
+      'Cuece el arroz integral con un poco de cilantro y la ralladura de la otra lima.',
+      'Calienta los frijoles con una pizca de comino y tuesta el maíz en la sartén hasta que tenga puntos dorados.',
+      'Plancha el pollo a fuego fuerte 3 minutos por lado, sin moverlo, para que coja costra.',
+      'Monta el bol con arroz, frijoles, pollo, maíz, lechuga, tomate, aguacate, cilantro, el yogur griego como crema y el zumo de la lima restante.',
+    ],
+    tips:[
+      'El pimentón dulce da el color y el sabor ahumado que normalmente pone el chipotle, sin nada de picante.',
+      'El yogur griego 0% sustituye a la crema agria: 60 g son 35 kcal en vez de 120.',
+      'Con tortillas de maíz en vez de bol tienes tacos: 2 tortillas suman unas 120 kcal.',
+    ],
+  },
+  {
+    id:'pho-ternera', n:'Pho de ternera', cocina:'vietnamita', emoji:'🍲',
+    desc:'Caldo especiado con anís y canela, fideos de arroz y ternera cortada finísima. Solo 6 g de grasa.',
+    tiempo:40, dif:'Media', porciones:2, kcal:380, p:36, c:42, g:6, fuera:600,
+    obj:['definicion','mantenimiento'], prote:'ternera', tags:['bajo en grasa','reconfortante','alto en proteína'],
+    ing:[
+      {n:'Caldo de ternera desgrasado', c:900, u:'ml', g:'desp'},
+      {n:'Solomillo o tapa de ternera', c:250, u:'g', g:'prot'},
+      {n:'Fideos de arroz', c:100, u:'g', g:'cer'},
+      {n:'Anís estrellado', c:2, u:'ud', g:'otro'},
+      {n:'Canela en rama', c:1, u:'ud', g:'otro'},
+      {n:'Clavo', c:3, u:'ud', g:'otro'},
+      {n:'Jengibre fresco', c:20, u:'g', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
+      {n:'Salsa de pescado', c:25, u:'ml', g:'desp'},
+      {n:'Brotes de soja', c:100, u:'g', g:'verd'},
+      {n:'Cilantro y albahaca', c:15, u:'g', g:'verd'},
+      {n:'Lima', c:1, u:'ud', g:'verd'},
+    ],
+    pasos:[
+      'Tuesta la cebolla partida por la mitad y el jengibre en una sartén seca hasta que se chamusquen: es el alma del caldo.',
+      'Tuesta también anís, canela y clavo 30 segundos, hasta que perfumen.',
+      'Hierve el caldo con todo lo tostado 25 minutos a fuego bajo y cuélalo. Añade la salsa de pescado.',
+      'Hidrata los fideos y corta la ternera en láminas muy finas (congelada 20 minutos se corta sola).',
+      'Monta el bol con fideos y carne cruda, y vierte el caldo hirviendo encima: se cocina sola en la mesa. Acompaña con brotes, hierbas y lima.',
+    ],
+    tips:[
+      'El caldo tiene que estar hirviendo de verdad al servir, o la carne se queda cruda y gris.',
+      'Es el plato más bajo en grasa del recetario y de los más saciantes por volumen.',
+      'El caldo se congela en raciones y el pho se monta en 5 minutos entre semana.',
+    ],
+  },
+];
+
+const DESPENSA = [
+  {n:'Salsa de soja baja en sodio', d:'La base salada de casi todo. La versión baja en sodio te deja usar más cantidad sin pasarte de sal.', porque:'En 19 de las 24 recetas'},
+  {n:'Vinagre de arroz', d:'Suave y ligeramente dulce. Levanta salsas y aliños sin aportar una sola caloría.', porque:'El "no sé qué le falta" de tus salteados'},
+  {n:'Aceite de sésamo tostado', d:'Muy potente: media cucharadita perfuma un plato entero. Siempre al final, nunca para freír.', porque:'5 ml = 45 kcal y todo el aroma'},
+  {n:'Salsa de ostras', d:'Da cuerpo y umami a los salteados con muy pocas calorías por cucharada.', porque:'Lo que hace que sepa a wok de restaurante'},
+  {n:'Salsa hoisin', d:'Dulce y espesa, tipo barbacoa china. No pica nada y da profundidad a salteados y marinados.', porque:'Sustituye al gochujang y a las pastas picantes'},
+  {n:'Vino de arroz Shaoxing', d:'Un chorro al saltear quita el olor fuerte del pescado o la carne y añade aroma. Se evapora el alcohol.', porque:'El paso invisible de los salteados'},
+  {n:'Maicena', d:'Liga salsas sin grasa y hace el rebozado crujiente al horno. Cuesta céntimos.', porque:'Sustituye a la fritura'},
+  {n:'Pimienta blanca', d:'Aromática y terrosa, es el sabor característico del chino. Aromatiza sin picar.', porque:'La diferencia entre "casero" y "de restaurante"'},
+];
+</script>
+
+<script>
+/* =========================================================================
+   Wok Fit — lógica
+   Estado en memoria + persistencia en localStorage. Sin dependencias.
+   ========================================================================= */
+(function(){
+  'use strict';
+
+  const $  = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  /* ---------------- persistencia ---------------- */
+  const LLAVE = 'wokfit.v1';
+  const porDefecto = {
+    favoritos: [],
+    plan: [],            // [{id, raciones}]
+    comprados: [],       // claves de la lista de la compra ya marcadas
+    perfil: null,        // datos de la calculadora
+  };
+
+  function cargar(){
+    try {
+      const crudo = localStorage.getItem(LLAVE);
+      if (!crudo) return { ...porDefecto };
+      const datos = JSON.parse(crudo);
+      return {
+        favoritos: Array.isArray(datos.favoritos) ? datos.favoritos : [],
+        plan: Array.isArray(datos.plan) ? datos.plan.filter(x => x && receta(x.id)) : [],
+        comprados: Array.isArray(datos.comprados) ? datos.comprados : [],
+        perfil: datos.perfil && typeof datos.perfil === 'object' ? datos.perfil : null,
+      };
+    } catch { return { ...porDefecto }; }
+  }
+  function guardar(){
+    try { localStorage.setItem(LLAVE, JSON.stringify(estado)); } catch { /* modo privado */ }
+  }
+
+  const receta = id => RECETAS.find(r => r.id === id);
+  const estado = cargar();
+
+  /* filtros de la vista (no se persisten) */
+  const filtros = { texto:'', cocinas:new Set(), objetivo:'', tiempo:'', orden:'proteina', soloFav:false };
+
+  /* ---------------- utilidades ---------------- */
+  const redondea = n => Math.round(n);
+
+  function formatCant(v){
+    if (v == null) return '';
+    if (v >= 100) return String(Math.round(v / 5) * 5);
+    if (v >= 10)  return String(Math.round(v));
+    const r = Math.round(v * 10) / 10;
+    return String(r).replace('.', ',');
+  }
+
+  function plural(n, sing, plur){ return n === 1 ? sing : plur; }
+
+  // "1 dientes" queda feo: singulariza las unidades contables cuando toca
+  const SINGULARES = { dientes:'diente', hojas:'hoja' };
+  function cantTexto(c, u){
+    const txt = formatCant(c);
+    const unidad = (txt === '1' && SINGULARES[u]) ? SINGULARES[u] : u;
+    return `${txt} ${unidad}`;
+  }
+
+  let toastTimer;
+  function avisa(mensaje){
+    const t = $('#toast');
+    t.textContent = mensaje;
+    t.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('visible'), 2600);
+  }
+
+  /* ---------------- tarjetas ---------------- */
+  function barraMacro(r){
+    const total = r.p * 4 + r.c * 4 + r.g * 9 || 1;
+    const pp = (r.p * 4 / total) * 100;
+    const pc = (r.c * 4 / total) * 100;
+    const pg = (r.g * 9 / total) * 100;
+    return `<div class="barra-macro" aria-hidden="true">
+      <i style="width:${pp}%;background:var(--jade)"></i>
+      <i style="width:${pc}%;background:var(--ambar)"></i>
+      <i style="width:${pg}%;background:var(--grasa)"></i>
+    </div>`;
+  }
+
+  function tarjeta(r){
+    const esFav = estado.favoritos.includes(r.id);
+    const enPlan = estado.plan.some(x => x.id === r.id);
+    const c = COCINAS[r.cocina];
+    const etiquetas = r.tags.slice(0, 3).map(t => {
+      const clase = t === 'vegetariana' ? ' veg' : '';
+      return `<span class="etiqueta${clase}">${t}</span>`;
+    }).join('');
+
+    return `
+    <article class="tarjeta" data-id="${r.id}" data-en-plan="${enPlan ? 'si' : 'no'}">
+      <div class="tapa" style="background:linear-gradient(150deg,${c.color}44,${c.color}12)">
+        <span>${r.emoji}</span>
+        <span class="cocina">${c.nombre}</span>
+        <button class="fav" data-accion="fav" data-id="${r.id}" aria-pressed="${esFav}"
+                aria-label="${esFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">${esFav ? '★' : '☆'}</button>
+      </div>
+      <div class="cuerpo">
+        <h3>${r.n}</h3>
+        <div class="etiquetas">${etiquetas}</div>
+        <p class="desc">${r.desc}</p>
+        <div class="meta">
+          <span>⏱ ${r.tiempo} min</span>
+          <span>🍽 ${r.porciones} ${plural(r.porciones,'ración','raciones')}</span>
+          <span>📉 −${r.fuera - r.kcal} kcal vs. fuera</span>
+        </div>
+        ${barraMacro(r)}
+        <div class="macros">
+          <div class="macro kcal"><b class="num">${r.kcal}</b><small>kcal</small></div>
+          <div class="macro p"><b class="num">${r.p}g</b><small>prot</small></div>
+          <div class="macro c"><b class="num">${r.c}g</b><small>carb</small></div>
+          <div class="macro g"><b class="num">${r.g}g</b><small>grasa</small></div>
+        </div>
+        <div class="acciones-tarjeta">
+          <button class="btn btn-fantasma btn-mini" data-accion="ver" data-id="${r.id}">Ver receta</button>
+          <button class="btn btn-primario btn-mini" data-accion="plan" data-id="${r.id}">
+            ${enPlan ? '✓ En el plan' : '+ Al plan'}
+          </button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  /* ---------------- filtrado y orden ---------------- */
+  function recetasVisibles(){
+    const txt = filtros.texto.trim().toLowerCase();
+    let lista = RECETAS.filter(r => {
+      if (filtros.soloFav && !estado.favoritos.includes(r.id)) return false;
+      if (filtros.cocinas.size && !filtros.cocinas.has(r.cocina)) return false;
+      if (filtros.objetivo && !r.obj.includes(filtros.objetivo)) return false;
+      if (filtros.tiempo && r.tiempo > Number(filtros.tiempo)) return false;
+      if (txt){
+        const heno = [r.n, r.desc, COCINAS[r.cocina].nombre, r.prote, r.tags.join(' '),
+                      r.ing.map(i => i.n).join(' ')].join(' ').toLowerCase();
+        if (!heno.includes(txt)) return false;
+      }
+      return true;
+    });
+
+    const criterios = {
+      proteina: (a,b) => b.p - a.p,
+      kcal:     (a,b) => a.kcal - b.kcal,
+      tiempo:   (a,b) => a.tiempo - b.tiempo,
+      ahorro:   (a,b) => (b.fuera - b.kcal) - (a.fuera - a.kcal),
+      nombre:   (a,b) => a.n.localeCompare(b.n, 'es'),
+    };
+    return lista.sort(criterios[filtros.orden] || criterios.proteina);
+  }
+
+  function pintarRejilla(){
+    const lista = recetasVisibles();
+    $('#rejilla').innerHTML = lista.map(tarjeta).join('');
+    $('#sinResultados').hidden = lista.length > 0;
+
+    const hayFiltros = filtros.texto || filtros.cocinas.size || filtros.objetivo ||
+                       filtros.tiempo || filtros.soloFav;
+    $('#contadorRecetas').textContent =
+      `${lista.length} ${plural(lista.length,'receta','recetas')}` +
+      (hayFiltros ? ` de ${RECETAS.length}` : '');
+    $('#limpiarFiltros').hidden = !hayFiltros;
+
+    const btnFav = $('#soloFavoritos');
+    btnFav.hidden = estado.favoritos.length === 0 && !filtros.soloFav;
+    btnFav.textContent = filtros.soloFav
+      ? 'Ver todas las recetas'
+      : `Ver solo favoritos (${estado.favoritos.length})`;
+  }
+
+  /* ---------------- modal de receta ---------------- */
+  let recetaAbierta = null;
+  let racionesModal = 2;
+  let focoPrevio = null;
+
+  function agrupaIngredientes(ings, factor){
+    const porGrupo = {};
+    ings.forEach(i => {
+      (porGrupo[i.g] = porGrupo[i.g] || []).push(i);
+    });
+    return Object.keys(GRUPOS)
+      .filter(g => porGrupo[g])
+      .map(g => `
+        <div class="grupo-ing">${GRUPOS[g]}</div>
+        <ul class="lista-ing">
+          ${porGrupo[g].map(i => `<li><span>${i.n}</span>
+            <span class="cant">${cantTexto(i.c * factor, i.u)}</span></li>`).join('')}
+        </ul>`).join('');
+  }
+
+  function pintarModal(){
+    const r = recetaAbierta;
+    if (!r) return;
+    const factor = racionesModal / r.porciones;
+    const c = COCINAS[r.cocina];
+    const ahorro = r.fuera - r.kcal;
+
+    $('#modalCocina').textContent = `${c.nombre} · ${r.dif} · ${r.tiempo} min`;
+    $('#modalTitulo').textContent = r.n;
+    $('#modalDesc').textContent = r.desc;
+
+    $('#modalCuerpo').innerHTML = `
+      <div class="bloque">
+        <h3>Por ración</h3>
+        <div class="macro-detalle">
+          <div class="caja"><b class="num">${r.kcal}</b><small>kcal</small></div>
+          <div class="caja"><b class="num" style="color:var(--jade)">${r.p} g</b><small>proteína</small></div>
+          <div class="caja"><b class="num" style="color:var(--ambar)">${r.c} g</b><small>carbos</small></div>
+          <div class="caja"><b class="num" style="color:var(--grasa)">${r.g} g</b><small>grasas</small></div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Fuera vs. en casa</h3>
+        <div class="compara">
+          <div class="fuera"><b class="num">${r.fuera}</b><small>kcal pidiéndolo fuera</small></div>
+          <div class="casa"><b class="num">${r.kcal}</b><small>kcal esta receta</small></div>
+        </div>
+        <p class="ahorro">Te ahorras <b>${ahorro} kcal</b> por ración
+          (<b>${Math.round(ahorro / r.fuera * 100)} %</b>) sin renunciar al plato.</p>
+      </div>
+
+      <div class="bloque">
+        <h3>Ingredientes</h3>
+        <div class="porciones">
+          <button data-accion="menos" aria-label="Menos raciones" ${racionesModal <= 1 ? 'disabled' : ''}>−</button>
+          <span class="valor" id="valorRaciones">${racionesModal} ${plural(racionesModal,'ración','raciones')}</span>
+          <button data-accion="mas" aria-label="Más raciones" ${racionesModal >= 12 ? 'disabled' : ''}>+</button>
+        </div>
+        <div style="margin-top:14px">${agrupaIngredientes(r.ing, factor)}</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Preparación</h3>
+        <ol class="pasos">${r.pasos.map(p => `<li>${p}</li>`).join('')}</ol>
+      </div>
+
+      <div class="bloque">
+        <h3>Trucos</h3>
+        <ul class="tips">${r.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>`;
+
+    const esFav = estado.favoritos.includes(r.id);
+    $('#modalFav').innerHTML = esFav ? '★ Guardada' : '☆ Guardar';
+    $('#modalFav').setAttribute('aria-pressed', String(esFav));
+    const enPlan = estado.plan.some(x => x.id === r.id);
+    $('#modalPlan').textContent = enPlan ? '✓ Actualizar en el plan' : '+ Añadir al plan';
+  }
+
+  function abrirModal(id){
+    const r = receta(id);
+    if (!r) return;
+    recetaAbierta = r;
+    const enPlan = estado.plan.find(x => x.id === id);
+    racionesModal = enPlan ? enPlan.raciones : r.porciones;
+    focoPrevio = document.activeElement;
+    $('#modal').hidden = false;
+    pintarModal();
+    requestAnimationFrame(() => {
+      $('#velo').classList.add('abierto');
+      $('#modal').classList.add('abierto');
+      document.body.classList.add('sin-scroll');
+      $('#cerrarModal').focus();
+    });
+  }
+
+  function cerrarModal(){
+    $('#modal').classList.remove('abierto');
+    $('#velo').classList.remove('abierto');
+    document.body.classList.remove('sin-scroll');
+    setTimeout(() => { $('#modal').hidden = true; recetaAbierta = null; }, 300);
+    if (focoPrevio && focoPrevio.focus) focoPrevio.focus();
+  }
+
+  /* ---------------- favoritos y plan ---------------- */
+  function alternaFav(id){
+    const i = estado.favoritos.indexOf(id);
+    if (i >= 0){ estado.favoritos.splice(i, 1); avisa('Quitada de favoritos'); }
+    else { estado.favoritos.push(id); avisa('Guardada en favoritos ★'); }
+    guardar();
+    pintarRejilla();
+    if (recetaAbierta && recetaAbierta.id === id) pintarModal();
+  }
+
+  function anadirAlPlan(id, raciones){
+    const r = receta(id);
+    if (!r) return;
+    const existente = estado.plan.find(x => x.id === id);
+    const n = raciones || r.porciones;
+    if (existente){ existente.raciones = n; avisa(`Actualizado: ${n} ${plural(n,'ración','raciones')}`); }
+    else { estado.plan.push({ id, raciones:n }); avisa(`${r.n} añadida al plan`); }
+    estado.comprados = [];   // la lista cambia: se reinician los tachados
+    guardar();
+    pintarRejilla();
+    pintarCuentaPlan();
+    if (panelAbierto) pintarPanel();
+    if (recetaAbierta && recetaAbierta.id === id) pintarModal();
+  }
+
+  function quitarDelPlan(id){
+    estado.plan = estado.plan.filter(x => x.id !== id);
+    estado.comprados = [];
+    guardar();
+    pintarRejilla();
+    pintarCuentaPlan();
+    pintarPanel();
+  }
+
+  function cambiaRaciones(id, delta){
+    const item = estado.plan.find(x => x.id === id);
+    if (!item) return;
+    item.raciones = Math.min(12, Math.max(1, item.raciones + delta));
+    estado.comprados = [];
+    guardar();
+    pintarPanel();
+  }
+
+  function pintarCuentaPlan(){
+    const n = estado.plan.length;
+    $('#cuentaPlan').textContent = n;
+    $('#abrirPlan').dataset.vacio = n ? 'no' : 'si';
+  }
+
+  /* ---------------- lista de la compra ---------------- */
+  function listaCompra(){
+    const acc = {};
+    estado.plan.forEach(item => {
+      const r = receta(item.id);
+      if (!r) return;
+      const factor = item.raciones / r.porciones;
+      r.ing.forEach(i => {
+        const clave = `${i.n}|${i.u}`;
+        if (!acc[clave]) acc[clave] = { n:i.n, u:i.u, c:0, g:i.g };
+        acc[clave].c += i.c * factor;
+      });
+    });
+    const porGrupo = {};
+    Object.keys(acc).forEach(clave => {
+      const it = acc[clave];
+      it.clave = clave;
+      (porGrupo[it.g] = porGrupo[it.g] || []).push(it);
+    });
+    Object.values(porGrupo).forEach(arr => arr.sort((a,b) => a.n.localeCompare(b.n,'es')));
+    return porGrupo;
+  }
+
+  function textoListaCompra(){
+    const porGrupo = listaCompra();
+    const lineas = ['LISTA DE LA COMPRA — Wok Fit', ''];
+    Object.keys(GRUPOS).forEach(g => {
+      if (!porGrupo[g]) return;
+      lineas.push(GRUPOS[g].toUpperCase());
+      porGrupo[g].forEach(i => lineas.push(`  [ ] ${cantTexto(i.c, i.u)} · ${i.n}`));
+      lineas.push('');
+    });
+    lineas.push('Recetas del plan:');
+    estado.plan.forEach(item => {
+      const r = receta(item.id);
+      lineas.push(`  · ${r.n} (${item.raciones} ${plural(item.raciones,'ración','raciones')})`);
+    });
+    return lineas.join('\n');
+  }
+
+  async function copiarLista(){
+    if (!estado.plan.length){ avisa('Tu plan está vacío'); return; }
+    const texto = textoListaCompra();
+    try {
+      await navigator.clipboard.writeText(texto);
+      avisa('Lista copiada al portapapeles 📋');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); avisa('Lista copiada al portapapeles 📋'); }
+      catch { avisa('No se pudo copiar; selecciona el texto a mano'); }
+      ta.remove();
+    }
+  }
+
+  /* ---------------- panel del plan ---------------- */
+  let panelAbierto = false;
+  let pestanaActiva = 'recetas';
+
+  function totalesPlan(){
+    return estado.plan.reduce((t, item) => {
+      const r = receta(item.id);
+      if (!r) return t;
+      t.kcal += r.kcal * item.raciones;
+      t.p += r.p * item.raciones;
+      t.c += r.c * item.raciones;
+      t.g += r.g * item.raciones;
+      t.raciones += item.raciones;
+      return t;
+    }, { kcal:0, p:0, c:0, g:0, raciones:0 });
+  }
+
+  function bloqueTotales(){
+    const t = totalesPlan();
+    const perfil = estado.perfil;
+    let objetivo = '';
+    if (perfil && perfil.kcal && t.kcal){
+      const dias = t.kcal / perfil.kcal;
+      const pct = Math.min(100, Math.round(t.kcal / perfil.kcal * 100));
+      const diasTxt = dias.toFixed(1).replace('.', ',');
+      objetivo = `
+        <div class="objetivo-linea">
+          Cubre <b>${diasTxt} ${diasTxt === '1,0' ? 'día' : 'días'}</b> de tu objetivo
+          (${perfil.kcal} kcal/día) · proteína objetivo ${perfil.p} g/día
+          <div class="progreso${dias > 1 ? ' pasado' : ''}"><i style="width:${pct}%"></i></div>
+        </div>`;
+    }
+    return `
+      <div class="totales">
+        <div class="tit">Total del plan · ${t.raciones} ${plural(t.raciones,'ración','raciones')}</div>
+        <div class="rej">
+          <div><b class="num">${redondea(t.kcal)}</b><small>kcal</small></div>
+          <div><b class="num" style="color:var(--jade)">${redondea(t.p)}</b><small>prot</small></div>
+          <div><b class="num" style="color:var(--ambar)">${redondea(t.c)}</b><small>carb</small></div>
+          <div><b class="num" style="color:var(--grasa)">${redondea(t.g)}</b><small>grasa</small></div>
+        </div>
+        ${objetivo}
+      </div>`;
+  }
+
+  function pintarPanel(){
+    $('#tabRecetas').setAttribute('aria-selected', String(pestanaActiva === 'recetas'));
+    $('#tabCompra').setAttribute('aria-selected', String(pestanaActiva === 'compra'));
+    const cuerpo = $('#panelCuerpo');
+
+    if (!estado.plan.length){
+      cuerpo.innerHTML = `<div class="vacio">
+        <strong>Plan vacío</strong>
+        Añade recetas desde el recetario y aquí tendrás los macros totales
+        y la lista de la compra ya sumada.
+      </div>`;
+      return;
+    }
+
+    if (pestanaActiva === 'recetas'){
+      cuerpo.innerHTML = bloqueTotales() + estado.plan.map(item => {
+        const r = receta(item.id);
+        const f = item.raciones / r.porciones;
+        return `
+        <div class="fila-plan">
+          <div class="icono">${r.emoji}</div>
+          <div class="info">
+            <h4>${r.n}</h4>
+            <div class="sub">${redondea(r.kcal * item.raciones)} kcal ·
+              ${redondea(r.p * item.raciones)} g proteína · ${COCINAS[r.cocina].nombre}</div>
+            <div class="stepper">
+              <button data-accion="menos-plan" data-id="${r.id}" aria-label="Menos raciones"
+                ${item.raciones <= 1 ? 'disabled' : ''}>−</button>
+              <span class="v">${item.raciones} ${plural(item.raciones,'ración','raciones')}</span>
+              <button data-accion="mas-plan" data-id="${r.id}" aria-label="Más raciones"
+                ${item.raciones >= 12 ? 'disabled' : ''}>+</button>
+            </div>
+          </div>
+          <button class="quitar" data-accion="quitar" data-id="${r.id}" aria-label="Quitar ${r.n} del plan">✕</button>
+        </div>`;
+      }).join('');
+      return;
+    }
+
+    const porGrupo = listaCompra();
+    cuerpo.innerHTML = Object.keys(GRUPOS).filter(g => porGrupo[g]).map(g => `
+      <div class="compra-grupo">
+        <h4>${GRUPOS[g]}</h4>
+        ${porGrupo[g].map(i => {
+          const marcado = estado.comprados.includes(i.clave);
+          return `<label class="compra-item${marcado ? ' marcado' : ''}">
+            <input type="checkbox" data-clave="${i.clave}" ${marcado ? 'checked' : ''}>
+            <span><span class="cant">${cantTexto(i.c, i.u)}</span> · ${i.n}</span>
+          </label>`;
+        }).join('')}
+      </div>`).join('');
+  }
+
+  function abrirPanel(){
+    panelAbierto = true;
+    focoPrevio = document.activeElement;
+    $('#panel').hidden = false;
+    pintarPanel();
+    requestAnimationFrame(() => {
+      $('#velo').classList.add('abierto');
+      $('#panel').classList.add('abierto');
+      document.body.classList.add('sin-scroll');
+      $('#cerrarPanel').focus();
+    });
+  }
+
+  function cerrarPanel(){
+    panelAbierto = false;
+    $('#panel').classList.remove('abierto');
+    if (!recetaAbierta) $('#velo').classList.remove('abierto');
+    document.body.classList.remove('sin-scroll');
+    setTimeout(() => { if (!panelAbierto) $('#panel').hidden = true; }, 300);
+    if (focoPrevio && focoPrevio.focus) focoPrevio.focus();
+  }
+
+  /* ---------------- calculadora de macros ---------------- */
+  function calcula(){
+    const num = (sel, def) => {
+      const v = parseFloat($(sel).value);
+      return Number.isFinite(v) ? v : def;
+    };
+    const sexo = $('#cSexo').value;
+    const edad = num('#cEdad', 30);
+    const peso = num('#cPeso', 75);
+    const altura = num('#cAltura', 175);
+    const actividad = parseFloat($('#cActividad').value) || 1.55;
+    const objetivo = $('#cObjetivo').value;
+
+    // Mifflin-St Jeor
+    const tmb = 10 * peso + 6.25 * altura - 5 * edad + (sexo === 'h' ? 5 : -161);
+    const gasto = tmb * actividad;
+
+    const ajuste = { definicion:0.8, mantenimiento:1, volumen:1.1 }[objetivo];
+    const kcal = Math.round(gasto * ajuste / 10) * 10;
+
+    const gProt = { definicion:2.2, mantenimiento:1.8, volumen:2.0 }[objetivo];
+    const prot = Math.round(peso * gProt);
+    const grasa = Math.round(kcal * 0.25 / 9);
+    const carb = Math.max(0, Math.round((kcal - prot * 4 - grasa * 9) / 4));
+
+    $('#rKcal').textContent  = kcal;
+    $('#rProt').textContent  = prot + ' g';
+    $('#rCarb').textContent  = carb + ' g';
+    $('#rGrasa').textContent = grasa + ' g';
+
+    estado.perfil = { sexo, edad, peso, altura, actividad, objetivo, kcal, p:prot, c:carb, g:grasa };
+    guardar();
+    if (panelAbierto && pestanaActiva === 'recetas') pintarPanel();
+  }
+
+  function restauraPerfil(){
+    const p = estado.perfil;
+    if (!p) return;
+    $('#cSexo').value = p.sexo;
+    $('#cEdad').value = p.edad;
+    $('#cPeso').value = p.peso;
+    $('#cAltura').value = p.altura;
+    $('#cActividad').value = p.actividad;
+    $('#cObjetivo').value = p.objetivo;
+  }
+
+  /* ---------------- montaje inicial ---------------- */
+  function pintarChips(){
+    const usadas = [...new Set(RECETAS.map(r => r.cocina))];
+    $('#chipsCocina').innerHTML = usadas.map(c => {
+      const n = RECETAS.filter(r => r.cocina === c).length;
+      return `<button class="chip" data-cocina="${c}" aria-pressed="false">${COCINAS[c].nombre} · ${n}</button>`;
+    }).join('');
+  }
+
+  function pintarDespensa(){
+    $('#despensaLista').innerHTML = DESPENSA.map(d => `
+      <div class="item-despensa">
+        <h4>${d.n}</h4>
+        <p>${d.d}</p>
+        <p class="porque">${d.porque}</p>
+      </div>`).join('');
+  }
+
+  function pintarDatosHero(){
+    const n = RECETAS.length;
+    const cocinas = new Set(RECETAS.map(r => r.cocina)).size;
+    const prot = Math.round(RECETAS.reduce((s,r) => s + r.p, 0) / n);
+    const tiempo = Math.round(RECETAS.reduce((s,r) => s + r.tiempo, 0) / n);
+    $('#datoRecetas').textContent = n;
+    $('#datoCocinas').textContent = cocinas;
+    $('#datoProteina').textContent = prot + ' g';
+    $('#datoTiempo').textContent = tiempo + ' min';
+  }
+
+  /* ---------------- eventos ---------------- */
+  function conectaEventos(){
+    // rejilla (delegación)
+    $('#rejilla').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-accion]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.accion === 'fav') alternaFav(id);
+      if (btn.dataset.accion === 'ver') abrirModal(id);
+      if (btn.dataset.accion === 'plan') anadirAlPlan(id);
+    });
+    $('#rejilla').addEventListener('click', e => {
+      const art = e.target.closest('.tarjeta');
+      if (art && !e.target.closest('button')) abrirModal(art.dataset.id);
+    });
+
+    // búsqueda
+    let tDebounce;
+    $('#busqueda').addEventListener('input', e => {
+      $('#limpiarBusca').hidden = !e.target.value;
+      clearTimeout(tDebounce);
+      tDebounce = setTimeout(() => { filtros.texto = e.target.value; pintarRejilla(); }, 160);
+    });
+    $('#limpiarBusca').addEventListener('click', () => {
+      $('#busqueda').value = ''; filtros.texto = '';
+      $('#limpiarBusca').hidden = true;
+      pintarRejilla(); $('#busqueda').focus();
+    });
+
+    // selects
+    $('#filtroObjetivo').addEventListener('change', e => { filtros.objetivo = e.target.value; pintarRejilla(); });
+    $('#filtroTiempo').addEventListener('change', e => { filtros.tiempo = e.target.value; pintarRejilla(); });
+    $('#orden').addEventListener('change', e => { filtros.orden = e.target.value; pintarRejilla(); });
+
+    // chips de cocina
+    $('#chipsCocina').addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      const c = chip.dataset.cocina;
+      if (filtros.cocinas.has(c)) filtros.cocinas.delete(c); else filtros.cocinas.add(c);
+      chip.setAttribute('aria-pressed', String(filtros.cocinas.has(c)));
+      pintarRejilla();
+    });
+
+    $('#soloFavoritos').addEventListener('click', () => { filtros.soloFav = !filtros.soloFav; pintarRejilla(); });
+    $('#limpiarFiltros').addEventListener('click', () => {
+      filtros.texto = ''; filtros.cocinas.clear(); filtros.objetivo = '';
+      filtros.tiempo = ''; filtros.soloFav = false;
+      $('#busqueda').value = ''; $('#limpiarBusca').hidden = true;
+      $('#filtroObjetivo').value = ''; $('#filtroTiempo').value = '';
+      $$('#chipsCocina .chip').forEach(c => c.setAttribute('aria-pressed','false'));
+      pintarRejilla();
+    });
+
+    $('#btnSorpresa').addEventListener('click', () => {
+      const r = RECETAS[Math.floor(Math.random() * RECETAS.length)];
+      abrirModal(r.id);
+    });
+
+    // modal
+    $('#cerrarModal').addEventListener('click', cerrarModal);
+    $('#velo').addEventListener('click', () => { if (recetaAbierta) cerrarModal(); if (panelAbierto) cerrarPanel(); });
+    $('#modalCuerpo').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-accion]');
+      if (!btn) return;
+      if (btn.dataset.accion === 'menos') racionesModal = Math.max(1, racionesModal - 1);
+      if (btn.dataset.accion === 'mas') racionesModal = Math.min(12, racionesModal + 1);
+      pintarModal();
+    });
+    $('#modalFav').addEventListener('click', () => { if (recetaAbierta) alternaFav(recetaAbierta.id); });
+    $('#modalPlan').addEventListener('click', () => {
+      if (!recetaAbierta) return;
+      anadirAlPlan(recetaAbierta.id, racionesModal);
+    });
+
+    // panel
+    $('#abrirPlan').addEventListener('click', abrirPanel);
+    $('#cerrarPanel').addEventListener('click', cerrarPanel);
+    $('#tabRecetas').addEventListener('click', () => { pestanaActiva = 'recetas'; pintarPanel(); });
+    $('#tabCompra').addEventListener('click', () => { pestanaActiva = 'compra'; pintarPanel(); });
+    $('#panelCuerpo').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-accion]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.accion === 'quitar') quitarDelPlan(id);
+      if (btn.dataset.accion === 'mas-plan') cambiaRaciones(id, 1);
+      if (btn.dataset.accion === 'menos-plan') cambiaRaciones(id, -1);
+    });
+    $('#panelCuerpo').addEventListener('change', e => {
+      const chk = e.target.closest('input[type="checkbox"][data-clave]');
+      if (!chk) return;
+      const clave = chk.dataset.clave;
+      if (chk.checked){ if (!estado.comprados.includes(clave)) estado.comprados.push(clave); }
+      else estado.comprados = estado.comprados.filter(c => c !== clave);
+      chk.closest('.compra-item').classList.toggle('marcado', chk.checked);
+      guardar();
+    });
+    $('#copiarLista').addEventListener('click', copiarLista);
+    $('#vaciarPlan').addEventListener('click', () => {
+      if (!estado.plan.length){ avisa('El plan ya está vacío'); return; }
+      estado.plan = []; estado.comprados = [];
+      guardar(); pintarRejilla(); pintarCuentaPlan(); pintarPanel();
+      avisa('Plan vaciado');
+    });
+
+    // calculadora
+    ['#cSexo','#cEdad','#cPeso','#cAltura','#cActividad','#cObjetivo'].forEach(sel => {
+      $(sel).addEventListener('input', calcula);
+      $(sel).addEventListener('change', calcula);
+    });
+
+    // teclado
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape'){
+        if (recetaAbierta) cerrarModal();
+        else if (panelAbierto) cerrarPanel();
+      }
+      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
+        e.preventDefault();
+        $('#busqueda').focus();
+      }
+    });
+  }
+
+  /* ---------------- arranque ---------------- */
+  pintarChips();
+  pintarDespensa();
+  pintarDatosHero();
+  restauraPerfil();
+  calcula();
+  pintarRejilla();
+  pintarCuentaPlan();
+  conectaEventos();
+})();
+</script>
+</body>
+</html>
