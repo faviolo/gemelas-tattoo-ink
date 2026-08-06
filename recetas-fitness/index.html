@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wok Fit · Recetas fitness de comida asiática y del mundo</title>
-<meta name="description" content="Wok Fit — recetario de platos que normalmente pides fuera (china, japonesa, tailandesa, coreana, india, mexicana) en versión fitness: macros, porciones escalables, plan semanal y lista de la compra.">
+<meta name="description" content="Wok Fit — recetario de platos que normalmente pides fuera (china, japonesa, tailandesa, coreana, india, mexicana) en versión fitness. Sin cerdo y sin picante: macros, porciones escalables, plan y lista de la compra.">
 <meta name="theme-color" content="#0B0F0E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,10 @@
     margin:14px 0 0}
   .hero h1 em{font-style:normal;color:var(--jade)}
   .hero p{margin-top:18px;font-size:clamp(15px,1.6vw,17.5px);color:var(--hueso-2);max-width:60ch}
+  .nota-dieta{margin-top:14px;font-size:14px;color:var(--hueso-2);
+    display:inline-block;padding:9px 14px;border-radius:10px;
+    background:rgba(63,217,160,.08);border:1px solid rgba(63,217,160,.22)}
+  .nota-dieta strong{color:var(--jade)}
   .hero-acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
   .hero-datos{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;padding-top:26px;
     border-top:1px solid var(--linea-2)}
@@ -190,7 +194,6 @@
   .etiquetas{display:flex;flex-wrap:wrap;gap:6px}
   .etiqueta{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     padding:4px 8px;border-radius:6px;background:var(--linea-2);color:var(--hueso-2)}
-  .etiqueta.picante{background:rgba(255,107,74,.14);color:var(--chili)}
   .etiqueta.veg{background:rgba(63,217,160,.14);color:var(--jade)}
 
   .vacio{text-align:center;padding:60px 20px;color:var(--hueso-3)}
@@ -398,6 +401,8 @@
       <p>Chino, japonés, tailandés, coreano, indio y mexicano en versión fitness. Mismos sabores
          que el take away, con la mitad de calorías y el doble de proteína. Elige recetas, ajusta
          porciones y llévate la lista de la compra hecha.</p>
+      <p class="nota-dieta"><strong>Sin cerdo y sin picante:</strong> ninguna de las 24 recetas
+         lleva carne de cerdo, chile, guindilla ni pastas picantes.</p>
       <div class="hero-acciones">
         <a class="btn btn-primario" href="#recetas">Ver el recetario</a>
         <button class="btn btn-fantasma" id="btnSorpresa">🎲 Sorpréndeme</button>
@@ -591,6 +596,7 @@
    Macros por ración (estimación). "fuera" = kcal aproximadas del mismo plato
    pedido en un restaurante / take away, para poder comparar.
    Grupos de ingrediente: prot | verd | cer | lact | desp | otro
+   Regla del recetario: ninguna receta lleva cerdo ni pica.
    ========================================================================= */
 
 const COCINAS = {
@@ -624,7 +630,7 @@ const RECETAS = [
       {n:'Maicena', c:20, u:'g', g:'desp'},
       {n:'Piña natural', c:150, u:'g', g:'verd'},
       {n:'Pimiento rojo', c:1, u:'ud', g:'verd'},
-      {n:'Cebolla', c:80, u:'g', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
       {n:'Ajo', c:2, u:'dientes', g:'verd'},
       {n:'Kétchup sin azúcar', c:40, u:'g', g:'desp'},
       {n:'Vinagre de arroz', c:20, u:'ml', g:'desp'},
@@ -677,36 +683,37 @@ const RECETAS = [
     ],
   },
   {
-    id:'kung-pao', n:'Pollo Kung Pao ligero', cocina:'china', emoji:'🌶️',
-    desc:'Picante, cítrico y con cacahuete crujiente. La versión de casa lleva un tercio del aceite del original.',
-    tiempo:25, dif:'Media', porciones:2, kcal:410, p:43, c:22, g:17, fuera:850,
-    obj:['definicion','mantenimiento'], prote:'pollo', tags:['alto en proteína','picante','bajo en carbos'],
+    id:'moo-goo-gai-pan', n:'Moo goo gai pan (pollo con setas)', cocina:'china', emoji:'🍄',
+    desc:'Salteado cantonés de pollo sedoso con champiñones y tirabeques. Suave, sin nada de picante y muy ligero.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:340, p:42, c:16, g:12, fuera:640,
+    obj:['definicion','mantenimiento'], prote:'pollo', tags:['alto en proteína','bajo en carbos','one pan'],
     ing:[
       {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
-      {n:'Cacahuetes tostados sin sal', c:30, u:'g', g:'desp'},
-      {n:'Pimiento verde', c:1, u:'ud', g:'verd'},
-      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Champiñones', c:250, u:'g', g:'verd'},
+      {n:'Tirabeques', c:150, u:'g', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Brotes de bambú', c:80, u:'g', g:'desp'},
       {n:'Ajo', c:2, u:'dientes', g:'verd'},
       {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
-      {n:'Chiles secos', c:4, u:'ud', g:'desp'},
-      {n:'Pimienta de Sichuan', c:2, u:'g', g:'otro'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Maicena', c:8, u:'g', g:'desp'},
+      {n:'Caldo de pollo', c:150, u:'ml', g:'desp'},
       {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
-      {n:'Vinagre de arroz', c:15, u:'ml', g:'desp'},
-      {n:'Maicena', c:6, u:'g', g:'desp'},
-      {n:'Eritritol o edulcorante', c:6, u:'g', g:'desp'},
+      {n:'Salsa de ostras', c:15, u:'g', g:'desp'},
+      {n:'Vino de arroz Shaoxing', c:20, u:'ml', g:'desp'},
       {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
     ],
     pasos:[
-      'Corta el pollo en dados de 2 cm y marínalo 10 minutos con una cucharadita de maicena y un chorro de soja.',
-      'Prepara la salsa: el resto de la soja, el vinagre, el eritritol, la maicena y 60 ml de agua.',
-      'Tuesta los chiles y la pimienta de Sichuan 30 segundos en el aceite caliente, hasta que huelan. Retíralos si prefieres poco picante.',
-      'Saltea el pollo 4-5 minutos hasta dorar; añade ajo, jengibre, pimiento y la parte blanca de la cebolleta.',
-      'Vierte la salsa y remueve 1 minuto. Fuera del fuego, añade los cacahuetes y la parte verde de la cebolleta.',
+      'Lamina el pollo fino y mézclalo con la clara, media cucharadita de maicena y una pizca de sal. Esto es el "velveting": 15 minutos y queda sedoso.',
+      'Escáldalo 60 segundos en agua hirviendo con una gota de aceite y escúrrelo. No lo cocines del todo.',
+      'Saltea los champiñones a fuego fuerte 3 minutos sin sal, hasta que se doren y suelten el agua.',
+      'Añade zanahoria, tirabeques, bambú, ajo y jengibre, y saltea 2 minutos más.',
+      'Vierte caldo, soja, ostras y vino de arroz, devuelve el pollo y liga con el resto de la maicena disuelta en agua fría.',
     ],
     tips:[
-      'Los cacahuetes siempre al final: si los salteas se ablandan y pierden toda la gracia.',
-      '30 g de cacahuetes son unas 170 kcal. Es el ingrediente que más se descontrola de la receta.',
-      'La pimienta de Sichuan no pica, adormece. Es lo que hace que sepa a restaurante de verdad.',
+      'Es el salteado más suave del recetario: ni chile, ni pimienta, ni fermentados fuertes.',
+      'El velveting es lo que diferencia el pollo del restaurante chino del pollo seco de casa. Cuesta cero calorías.',
+      'Los champiñones necesitan sartén muy caliente y espacio: si los amontonas, se cuecen.',
     ],
   },
   {
@@ -741,21 +748,20 @@ const RECETAS = [
     ],
   },
   {
-    id:'general-tso', n:'Pollo General Tso en air fryer', cocina:'china', emoji:'🍗',
-    desc:'Crujiente, dulce y picante sin freidora. La versión del take away se va a 900 kcal; esta se queda en 430.',
+    id:'pollo-naranja', n:'Pollo crujiente a la naranja', cocina:'china', emoji:'🍊',
+    desc:'Crujiente y cítrico, hecho en air fryer. El del take away se va a 900 kcal; este se queda en 430.',
     tiempo:30, dif:'Media', porciones:2, kcal:430, p:45, c:34, g:12, fuera:900,
-    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','air fryer','picante'],
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','air fryer','meal prep'],
     ing:[
       {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
       {n:'Maicena', c:25, u:'g', g:'desp'},
       {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Naranja', c:2, u:'ud', g:'verd'},
       {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
       {n:'Vinagre de arroz', c:20, u:'ml', g:'desp'},
-      {n:'Kétchup sin azúcar', c:20, u:'g', g:'desp'},
       {n:'Eritritol o edulcorante', c:15, u:'g', g:'desp'},
       {n:'Ajo', c:3, u:'dientes', g:'verd'},
       {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
-      {n:'Chiles secos', c:3, u:'ud', g:'desp'},
       {n:'Caldo de pollo', c:120, u:'ml', g:'desp'},
       {n:'Brócoli', c:200, u:'g', g:'verd'},
       {n:'Arroz basmati', c:100, u:'g', g:'cer'},
@@ -765,12 +771,12 @@ const RECETAS = [
       'Trocea el pollo, mézclalo con la clara y rebózalo en maicena hasta que quede seco al tacto.',
       'Air fryer a 200 °C, 14 minutos, con un golpe de spray de aceite y agitando el cesto a mitad. En horno: 220 °C, 20 minutos.',
       'Cuece el arroz y escalda el brócoli 3 minutos.',
-      'En una sartén, sofríe ajo, jengibre y chiles 30 segundos. Añade soja, vinagre, kétchup, eritritol y caldo, y reduce 3-4 minutos hasta que napé la cuchara.',
-      'Rebosa el pollo en la salsa 30 segundos, no más, y sirve con el arroz y el brócoli.',
+      'Ralla la piel de una naranja y exprime las dos. Sofríe ajo y jengibre 30 segundos, añade el zumo, la soja, el vinagre, el eritritol y el caldo, y reduce 4-5 minutos hasta que napé la cuchara.',
+      'Añade la ralladura fuera del fuego, rebosa el pollo en la salsa 30 segundos y sirve con el arroz y el brócoli.',
     ],
     tips:[
       'La maicena en seco (no en masa líquida) es lo que da el crujiente sin fritura.',
-      'Si la salsa se te queda corta, un poco más de caldo; si queda líquida, medio minuto más de fuego.',
+      'La ralladura siempre al final: si la hierves, amarga.',
       'Dobla la salsa y guárdala: sirve igual para el tofu o para las gambas.',
     ],
   },
@@ -800,7 +806,7 @@ const RECETAS = [
       'Devuelve las gambas, añade brotes de soja y cebolleta, aceite de sésamo y sirve al momento.',
     ],
     tips:[
-      'La pimienta blanca es el sabor "a chino" que casi nadie identifica pero todo el mundo echa de menos.',
+      'La pimienta blanca da el sabor "a chino" que casi nadie identifica; aromatiza, no pica. Si te molesta, déjala fuera.',
       'Los brotes de soja al final: 30 segundos bastan para que sigan crujiendo.',
       'Con noodles de konjac en vez de trigo, la ración baja a unas 230 kcal.',
     ],
@@ -826,7 +832,7 @@ const RECETAS = [
       'Mezcla el pollo con la col, cebolleta, jengibre, ajo, soja y aceite de sésamo hasta que ligue.',
       'Pon una cucharadita en cada oblea, moja el borde con agua y cierra haciendo pliegues o simplemente en media luna.',
       'Cuece al vapor 8-10 minutos sobre papel de horno agujereado o en vaporera de bambú.',
-      'Sirve con vinagre de arroz, un poco de soja y chile al gusto.',
+      'Sirve con una salsita de vinagre de arroz, soja y unas gotas de aceite de sésamo.',
     ],
     tips:[
       'Congélalos crudos en bandeja separados y luego en bolsa: van del congelador al vapor sin descongelar (2 minutos más).',
@@ -835,65 +841,66 @@ const RECETAS = [
     ],
   },
   {
-    id:'mapo-tofu', n:'Mapo tofu proteico', cocina:'china', emoji:'🌶️',
-    desc:'Tofu sedoso en salsa picante de habas con soja texturizada. Vegetariano y con 33 g de proteína.',
-    tiempo:25, dif:'Media', porciones:2, kcal:350, p:33, c:18, g:17, fuera:620,
-    obj:['definicion','mantenimiento'], prote:'vegetal', tags:['vegetariana','picante','alto en proteína'],
+    id:'chop-suey-tofu', n:'Chop suey de tofu y verduras', cocina:'china', emoji:'🥬',
+    desc:'Verdura crujiente y tofu dorado en salsa suave de soja y hoisin. Vegetariano y con 30 g de proteína.',
+    tiempo:25, dif:'Fácil', porciones:2, kcal:330, p:30, c:22, g:13, fuera:600,
+    obj:['definicion','mantenimiento'], prote:'vegetal', tags:['vegetariana','bajo en carbos','one pan'],
     ing:[
       {n:'Tofu firme', c:400, u:'g', g:'prot'},
-      {n:'Soja texturizada fina', c:60, u:'g', g:'prot'},
-      {n:'Doubanjiang (pasta de habas picante)', c:20, u:'g', g:'desp'},
-      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Col china', c:200, u:'g', g:'verd'},
+      {n:'Apio', c:2, u:'ud', g:'verd'},
+      {n:'Zanahoria', c:1, u:'ud', g:'verd'},
+      {n:'Champiñones', c:150, u:'g', g:'verd'},
+      {n:'Brotes de soja', c:100, u:'g', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
       {n:'Jengibre fresco', c:8, u:'g', g:'verd'},
-      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
-      {n:'Pimienta de Sichuan', c:2, u:'g', g:'otro'},
-      {n:'Caldo de verduras', c:200, u:'ml', g:'desp'},
+      {n:'Caldo de verduras', c:150, u:'ml', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa hoisin', c:15, u:'g', g:'desp'},
       {n:'Maicena', c:8, u:'g', g:'desp'},
-      {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
       {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
     ],
     pasos:[
-      'Hidrata la soja texturizada 10 minutos en caldo caliente y escúrrela.',
-      'Corta el tofu en dados de 2 cm y escáldalo 2 minutos en agua con sal: así no se deshace después.',
-      'Sofríe ajo, jengibre y doubanjiang en el aceite 1 minuto, hasta que el aceite se tiña de rojo.',
-      'Añade la soja texturizada, el caldo y la soja. Incorpora el tofu y cuece 5 minutos moviendo la sartén, sin remover con cuchara.',
-      'Liga con la maicena disuelta en agua fría, añade la pimienta de Sichuan molida y la cebolleta.',
+      'Prensa el tofu 15 minutos con un peso encima para que suelte agua, y córtalo en dados de 2 cm.',
+      'Dóralo en la sartén sin tocarlo hasta que forme costra por dos caras, y retíralo.',
+      'Saltea a fuego fuerte apio, zanahoria y champiñones 3 minutos; añade col, ajo y jengibre 2 minutos más.',
+      'Vierte caldo, soja y hoisin, y liga con la maicena disuelta en agua fría.',
+      'Devuelve el tofu, añade los brotes de soja 30 segundos y termina con el sésamo.',
     ],
     tips:[
-      'Mover la sartén en vez de remover es lo que mantiene los dados de tofu enteros.',
-      'El doubanjiang es salado de por sí: prueba antes de añadir más soja.',
-      'Con 150 g de carne picada de pavo en lugar de la soja texturizada suma unas 60 kcal y 12 g de proteína.',
+      'El tofu solo se dora si está seco: prensarlo es el paso que no te puedes saltar.',
+      'El hoisin es dulce, no pica; da el punto de "salsa de restaurante" sin una gota de chile.',
+      'Con 300 g de pechuga en lugar del tofu sube a 42 g de proteína por ración.',
     ],
   },
   {
-    id:'sopa-agripicante', n:'Sopa agripicante', cocina:'china', emoji:'🍲',
-    desc:'180 kcal, 20 g de proteína y calienta el estómago. El primer plato ideal cuando estás en déficit.',
-    tiempo:20, dif:'Fácil', porciones:2, kcal:180, p:20, c:14, g:5, fuera:320,
-    obj:['definicion'], prote:'pollo', tags:['bajo en calorías','picante','one pan'],
+    id:'sopa-maiz-pollo', n:'Sopa china de maíz y pollo', cocina:'china', emoji:'🌽',
+    desc:'Cremosa sin nata, con hebras de huevo. 200 kcal y 22 g de proteína: el primer plato ideal en déficit.',
+    tiempo:20, dif:'Fácil', porciones:2, kcal:200, p:22, c:20, g:4, fuera:340,
+    obj:['definicion'], prote:'pollo', tags:['bajo en calorías','one pan','reconfortante'],
     ing:[
       {n:'Caldo de pollo', c:700, u:'ml', g:'desp'},
-      {n:'Tofu firme', c:150, u:'g', g:'prot'},
-      {n:'Pechuga de pollo', c:120, u:'g', g:'prot'},
-      {n:'Setas shiitake', c:100, u:'g', g:'verd'},
-      {n:'Brotes de bambú', c:80, u:'g', g:'desp'},
+      {n:'Pechuga de pollo', c:200, u:'g', g:'prot'},
+      {n:'Maíz dulce', c:150, u:'g', g:'verd'},
       {n:'Huevo', c:1, u:'ud', g:'lact'},
-      {n:'Vinagre de arroz', c:30, u:'ml', g:'desp'},
-      {n:'Salsa de soja baja en sodio', c:20, u:'ml', g:'desp'},
-      {n:'Pimienta blanca', c:3, u:'g', g:'otro'},
-      {n:'Maicena', c:10, u:'g', g:'desp'},
-      {n:'Copos de chile', c:2, u:'g', g:'otro'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
+      {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
+      {n:'Maicena', c:12, u:'g', g:'desp'},
+      {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
+      {n:'Aceite de sésamo', c:3, u:'ml', g:'desp'},
     ],
     pasos:[
-      'Lleva el caldo a ebullición suave con las setas y el bambú en juliana, 5 minutos.',
-      'Añade el pollo y el tofu en tiras finas y cuece 4 minutos más.',
-      'Liga con la maicena disuelta en agua fría hasta que la sopa espese ligeramente.',
-      'Con la sopa girando en remolino, vierte el huevo batido en hilo fino: cuaja en hebras al instante.',
-      'Fuera del fuego, añade vinagre, soja, pimienta blanca y chile. El vinagre siempre al final o se evapora.',
+      'Lleva el caldo a hervor suave con el jengibre en láminas.',
+      'Pocha la pechuga entera 10 minutos, sácala y desmenúzala con dos tenedores.',
+      'Tritura la mitad del maíz y devuélvelo a la olla con el resto en grano: esa es toda la cremosidad, sin nata.',
+      'Liga con la maicena disuelta en agua fría y deja que espese 2 minutos.',
+      'Con la sopa girando en remolino, vierte el huevo batido en hilo fino. Termina con soja, cebolleta y el aceite de sésamo.',
     ],
     tips:[
-      'Lo agrio viene del vinagre y lo picante de la pimienta blanca, no del chile. Ajusta ambos por separado.',
-      'Con caldo desgrasado y sin bambú se queda en 150 kcal por bol.',
-      'Duplica cantidades: aguanta 4 días y se recalienta perfecta.',
+      'El truco del remolino: si echas el huevo de golpe, se cuaja en bloques en vez de en hebras.',
+      'Duplica cantidades: aguanta 4 días en nevera y se recalienta perfecta.',
+      'Un poco de maíz triturado espesa más que la maicena y no suma casi nada.',
     ],
   },
   {
@@ -906,7 +913,7 @@ const RECETAS = [
       {n:'Anacardos tostados sin sal', c:40, u:'g', g:'desp'},
       {n:'Pimiento rojo', c:1, u:'ud', g:'verd'},
       {n:'Calabacín', c:1, u:'ud', g:'verd'},
-      {n:'Cebolla', c:80, u:'g', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
       {n:'Ajo', c:2, u:'dientes', g:'verd'},
       {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
       {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
@@ -928,31 +935,36 @@ const RECETAS = [
     ],
   },
   {
-    id:'char-siu', n:'Char siu de lomo (cerdo BBQ chino)', cocina:'china', emoji:'🐖',
-    desc:'El cerdo rojo lacado del chino, hecho con lomo magro al horno. 45 g de proteína y solo 10 de grasa.',
-    tiempo:45, dif:'Media', porciones:4, kcal:330, p:45, c:12, g:10, fuera:610,
-    obj:['definicion','mantenimiento'], prote:'cerdo', tags:['alto en proteína','meal prep','al horno'],
+    id:'pollo-limon', n:'Pollo al limón cantonés', cocina:'china', emoji:'🍋',
+    desc:'La salsa amarilla del chino, hecha con zumo de limón de verdad y sin azúcar. Pollo crujiente al horno.',
+    tiempo:30, dif:'Fácil', porciones:2, kcal:400, p:44, c:32, g:9, fuera:760,
+    obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','air fryer','meal prep'],
     ing:[
-      {n:'Lomo de cerdo', c:700, u:'g', g:'prot'},
-      {n:'Salsa hoisin', c:40, u:'g', g:'desp'},
-      {n:'Salsa de soja baja en sodio', c:40, u:'ml', g:'desp'},
-      {n:'Miel', c:20, u:'g', g:'desp'},
-      {n:'Vino de arroz Shaoxing', c:30, u:'ml', g:'desp'},
-      {n:'Ajo', c:4, u:'dientes', g:'verd'},
-      {n:'Jengibre fresco', c:10, u:'g', g:'verd'},
-      {n:'Cinco especias chinas', c:4, u:'g', g:'otro'},
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Clara de huevo', c:1, u:'ud', g:'lact'},
+      {n:'Maicena', c:20, u:'g', g:'desp'},
+      {n:'Limón', c:2, u:'ud', g:'verd'},
+      {n:'Caldo de pollo', c:150, u:'ml', g:'desp'},
+      {n:'Eritritol o edulcorante', c:15, u:'g', g:'desp'},
+      {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
+      {n:'Ajo', c:2, u:'dientes', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
+      {n:'Brócoli', c:200, u:'g', g:'verd'},
+      {n:'Arroz basmati', c:100, u:'g', g:'cer'},
+      {n:'Aceite en spray', c:5, u:'ml', g:'desp'},
+      {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
     ],
     pasos:[
-      'Corta el lomo en tiras largas de unos 5 cm de grosor para que penetre el marinado.',
-      'Mezcla hoisin, soja, miel, vino, ajo y jengibre rallados y cinco especias. Reserva 3 cucharadas aparte para lacar.',
-      'Marina la carne mínimo 4 horas, mejor toda la noche.',
-      'Horno a 200 °C, 25-30 minutos sobre rejilla con una bandeja con agua debajo (mantiene la carne jugosa y evita el humo).',
-      'Pincela con el marinado reservado cada 10 minutos y dale un golpe final de grill 2 minutos para el lacado.',
+      'Abre las pechugas en filetes, pásalas por clara y maicena y hornéalas a 220 °C (o air fryer 200 °C) 15 minutos.',
+      'Cuece el arroz y escalda el brócoli 3 minutos.',
+      'Sofríe ajo y jengibre 30 segundos, añade el caldo, el zumo de los dos limones, el eritritol y la soja.',
+      'Reduce 4 minutos y liga con una cucharadita de maicena disuelta en agua fría hasta que la salsa brille.',
+      'Corta el pollo en tiras, nápalo con la salsa, ralla un poco de piel de limón por encima y termina con el sésamo.',
     ],
     tips:[
-      'El lomo es mucho más magro que la panceta que usan en el restaurante: ahí van 280 kcal de diferencia.',
-      'Deja reposar 5 minutos antes de cortar o se te escapa todo el jugo.',
-      'Fileteado fino, es el mejor topping para el ramen, los bowls o un arroz frito.',
+      'La salsa de limón del restaurante lleva colorante y mucho azúcar; con eritritol y ralladura sabe igual.',
+      'Napa el pollo justo al servir para que aguante el crujiente.',
+      'Frío al día siguiente está buenísimo en ensalada; guarda la salsa aparte.',
     ],
   },
   {
@@ -964,7 +976,7 @@ const RECETAS = [
       {n:'Gambas peladas', c:350, u:'g', g:'prot'},
       {n:'Judías verdes', c:300, u:'g', g:'verd'},
       {n:'Ajo', c:5, u:'dientes', g:'verd'},
-      {n:'Guindilla', c:1, u:'ud', g:'verd'},
+      {n:'Cebolleta', c:2, u:'ud', g:'verd'},
       {n:'Salsa de soja baja en sodio', c:20, u:'ml', g:'desp'},
       {n:'Vino de arroz Shaoxing', c:20, u:'ml', g:'desp'},
       {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
@@ -972,20 +984,20 @@ const RECETAS = [
     ],
     pasos:[
       'Escalda las judías 4 minutos y sécalas bien; también puedes asarlas 8 minutos en air fryer.',
-      'Dora el ajo laminado y la guindilla en el aceite a fuego medio, sin que se quemen.',
+      'Dora el ajo laminado en el aceite a fuego medio, sin que se queme: es todo el sabor del plato.',
       'Sube el fuego al máximo y saltea las gambas 90 segundos por cada lado.',
       'Añade las judías, el vino de arroz y la soja. Deja que evapore 1 minuto.',
-      'Termina con el sésamo y sirve inmediatamente.',
+      'Termina con la cebolleta y el sésamo, y sirve inmediatamente.',
     ],
     tips:[
       'Gambas congeladas: descongélalas y sécalas bien o soltarán agua y se cocerán en vez de saltearse.',
       'Con 100 g de arroz cocido se convierte en una comida completa de unas 390 kcal.',
-      'Las judías "blistered" (con la piel tostada y arrugada) son las de los restaurantes de Sichuan.',
+      'Las judías con la piel tostada y arrugada son las de los restaurantes de verdad: fuego fuerte y paciencia.',
     ],
   },
   {
     id:'poke-salmon', n:'Poke bowl de salmón', cocina:'japonesa', emoji:'🍣',
-    desc:'Salmón crudo, arroz avinagrado y edamame. Grasas buenas y una mayonesa picante hecha con yogur.',
+    desc:'Salmón crudo, arroz avinagrado y edamame, con una crema suave de yogur y miso en vez de mayonesa.',
     tiempo:20, dif:'Fácil', porciones:2, kcal:480, p:36, c:46, g:16, fuera:700,
     obj:['mantenimiento','volumen'], prote:'pescado', tags:['sin cocinar','omega 3','meal prep'],
     ing:[
@@ -998,7 +1010,7 @@ const RECETAS = [
       {n:'Alga nori', c:2, u:'hojas', g:'desp'},
       {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
       {n:'Vinagre de arroz', c:20, u:'ml', g:'desp'},
-      {n:'Sriracha', c:10, u:'g', g:'desp'},
+      {n:'Pasta de miso', c:10, u:'g', g:'desp'},
       {n:'Yogur griego 0%', c:40, u:'g', g:'lact'},
       {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
     ],
@@ -1006,13 +1018,13 @@ const RECETAS = [
       'Congela el salmón 48 horas a -18 °C antes de consumirlo crudo. Es obligatorio para prevenir el anisakis.',
       'Cuece el arroz, y aún caliente mézclalo con el vinagre de arroz y una pizca de sal. Deja templar.',
       'Corta el salmón en dados de 2 cm y macéralo 10 minutos con la soja y la mitad del sésamo.',
-      'Mezcla el yogur griego con la sriracha: esa es tu "spicy mayo" con 90 % menos de grasa.',
-      'Monta el bol: arroz, salmón, edamame, pepino, aguacate, nori en tiras, cebolleta, salsa y el resto del sésamo.',
+      'Mezcla el yogur griego con el miso y unas gotas de agua: crema untuosa, suave y con un 90 % menos de grasa que la mayonesa.',
+      'Monta el bol: arroz, salmón, edamame, pepino, aguacate, nori en tiras, cebolleta, la crema y el resto del sésamo.',
     ],
     tips:[
       'Si no te fías del pescado crudo, hazlo con salmón a la plancha o con atún en conserva al natural.',
       'El aguacate es la mitad de la grasa del plato: 60 g es una ración razonable, no medio aguacate grande.',
-      'La mayo de yogur sirve para todo: tacos, bowls, wraps.',
+      'La crema de yogur y miso sirve para todo: bowls, wraps y verduras al horno.',
     ],
   },
   {
@@ -1044,13 +1056,13 @@ const RECETAS = [
     ],
     tips:[
       'Los noodles siempre aparte: si los cueces en el caldo, lo enturbian y absorben todo el líquido.',
-      'El ramen de restaurante lleva panceta y grasa de cerdo; con pollo y caldo desgrasado ahorras unas 500 kcal.',
+      'El ramen de restaurante se monta sobre caldo graso y carne grasa; con pollo y caldo desgrasado ahorras unas 500 kcal.',
       'Un chorro de vinagre de arroz al final levanta el caldo entero.',
     ],
   },
   {
     id:'katsu-curry', n:'Katsu curry de pollo al horno', cocina:'japonesa', emoji:'🍛',
-    desc:'Empanado con panko al horno y curry japonés casero, sin el roux industrial lleno de grasa.',
+    desc:'Empanado con panko al horno y curry japonés casero, suave y sin el roux industrial lleno de grasa.',
     tiempo:40, dif:'Media', porciones:2, kcal:470, p:44, c:48, g:11, fuera:880,
     obj:['volumen','mantenimiento'], prote:'pollo', tags:['alto en proteína','al horno','reconfortante'],
     ing:[
@@ -1061,7 +1073,7 @@ const RECETAS = [
       {n:'Cebolla', c:120, u:'g', g:'verd'},
       {n:'Zanahoria', c:1, u:'ud', g:'verd'},
       {n:'Manzana', c:60, u:'g', g:'verd'},
-      {n:'Curry en polvo', c:10, u:'g', g:'otro'},
+      {n:'Curry suave en polvo', c:10, u:'g', g:'otro'},
       {n:'Maicena', c:10, u:'g', g:'desp'},
       {n:'Caldo de pollo', c:400, u:'ml', g:'desp'},
       {n:'Salsa de soja baja en sodio', c:15, u:'ml', g:'desp'},
@@ -1075,7 +1087,7 @@ const RECETAS = [
       'Añade el caldo y la soja, cuece 10 minutos, tritura y liga con la maicena. Sirve el pollo cortado sobre arroz con la salsa.',
     ],
     tips:[
-      'El truco del panko pretostado es lo que separa un empanado al horno decente de uno pálido y blando.',
+      'Usa curry japonés suave (o curry en polvo normal): el sabor va por las especias dulces, no por el picante.',
       'La manzana rallada aporta el dulzor que en el bloque de curry industrial viene de azúcar y grasa de palma.',
       'La salsa se congela perfectamente en raciones.',
     ],
@@ -1127,7 +1139,6 @@ const RECETAS = [
       {n:'Pasta de tamarindo', c:25, u:'g', g:'desp'},
       {n:'Eritritol o edulcorante', c:10, u:'g', g:'desp'},
       {n:'Lima', c:1, u:'ud', g:'verd'},
-      {n:'Copos de chile', c:2, u:'g', g:'otro'},
       {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
     ],
     pasos:[
@@ -1135,7 +1146,7 @@ const RECETAS = [
       'Mezcla tamarindo, salsa de pescado, eritritol y 40 ml de agua: esa es toda la salsa.',
       'Dora el tofu en dados 3 minutos, añade las gambas 90 segundos y retira ambos.',
       'Cuaja los huevos en la misma sartén, rómpelos, añade los fideos y la salsa y saltea 2 minutos a fuego fuerte.',
-      'Devuelve gambas y tofu, añade los brotes de soja y la cebolleta 30 segundos, y sirve con cacahuetes, chile y lima.',
+      'Devuelve gambas y tofu, añade los brotes de soja y la cebolleta 30 segundos, y sirve con los cacahuetes y la lima.',
     ],
     tips:[
       'El pad thai de la calle lleva 3-4 cucharadas de azúcar de palma por ración. Ahí están las 400 kcal que te ahorras.',
@@ -1144,50 +1155,52 @@ const RECETAS = [
     ],
   },
   {
-    id:'curry-verde', n:'Curry verde tailandés de pollo', cocina:'tailandesa', emoji:'🍛',
-    desc:'Leche de coco light, mucha verdura y pasta de curry verde. Cremoso, picante y bajo en carbos.',
-    tiempo:30, dif:'Fácil', porciones:2, kcal:390, p:38, c:20, g:17, fuera:700,
-    obj:['definicion','mantenimiento'], prote:'pollo', tags:['picante','bajo en carbos','one pan'],
+    id:'pad-see-ew', n:'Pad see ew de ternera', cocina:'tailandesa', emoji:'🍲',
+    desc:'Fideos anchos salteados con ternera, brócoli y huevo en salsa de soja dulce. Ahumado y nada picante.',
+    tiempo:25, dif:'Media', porciones:2, kcal:450, p:38, c:50, g:11, fuera:850,
+    obj:['volumen','mantenimiento'], prote:'ternera', tags:['alto en proteína','one pan'],
     ing:[
-      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
-      {n:'Pasta de curry verde', c:30, u:'g', g:'desp'},
-      {n:'Leche de coco light', c:200, u:'ml', g:'desp'},
-      {n:'Berenjena', c:150, u:'g', g:'verd'},
-      {n:'Judías verdes', c:150, u:'g', g:'verd'},
-      {n:'Pimiento rojo', c:1, u:'ud', g:'verd'},
-      {n:'Albahaca tailandesa', c:10, u:'g', g:'verd'},
-      {n:'Salsa de pescado', c:20, u:'ml', g:'desp'},
-      {n:'Lima', c:1, u:'ud', g:'verd'},
-      {n:'Caldo de pollo', c:100, u:'ml', g:'desp'},
+      {n:'Fideos de arroz anchos', c:130, u:'g', g:'cer'},
+      {n:'Tapa o redondo de ternera', c:300, u:'g', g:'prot'},
+      {n:'Brócoli', c:250, u:'g', g:'verd'},
+      {n:'Huevo', c:2, u:'ud', g:'lact'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
+      {n:'Salsa de soja baja en sodio', c:30, u:'ml', g:'desp'},
+      {n:'Salsa de soja oscura', c:15, u:'ml', g:'desp'},
+      {n:'Salsa de ostras', c:25, u:'g', g:'desp'},
+      {n:'Eritritol o edulcorante', c:8, u:'g', g:'desp'},
+      {n:'Vinagre de arroz', c:10, u:'ml', g:'desp'},
+      {n:'Aceite de oliva virgen extra', c:8, u:'ml', g:'desp'},
+      {n:'Pimienta blanca', c:1, u:'g', g:'otro'},
     ],
     pasos:[
-      'Fríe la pasta de curry 1 minuto en dos cucharadas de la parte espesa de la leche de coco, hasta que huela intensamente.',
-      'Añade el pollo en tiras y séllalo 3 minutos.',
-      'Incorpora el resto de la leche de coco y el caldo, y lleva a hervor suave.',
-      'Añade berenjena, judías y pimiento y cuece 10-12 minutos, hasta que la berenjena esté tierna.',
-      'Fuera del fuego, salsa de pescado, zumo de lima y albahaca. Rectifica de picante.',
+      'Hidrata los fideos anchos según el paquete y sepáralos con las manos untadas en una gota de aceite.',
+      'Mezcla las dos sojas, la salsa de ostras, el eritritol y el vinagre.',
+      'Sella la ternera laminada 90 segundos a fuego máximo y retírala.',
+      'Saltea el ajo y el brócoli 3 minutos con un par de cucharadas de agua para que se cocine al vapor.',
+      'Aparta a un lado, cuaja los huevos, añade los fideos y la salsa y saltea 2 minutos sin remover mucho: buscas que se tuesten. Devuelve la carne y termina con pimienta blanca.',
     ],
     tips:[
-      'La leche de coco light tiene la mitad de grasa que la normal y aquí no se nota la diferencia.',
-      'Freír la pasta de curry antes de mojar es el paso que casi todo el mundo se salta y el que da todo el sabor.',
-      'Sin arroz es un plato de 390 kcal; con 100 g de arroz cocido, unas 520.',
+      'Es el plato tailandés para quien no quiere picante: aquí no entra ni una guindilla.',
+      'La soja oscura es la que da el color caramelo; sala poco, tiñe mucho.',
+      'Remueve poco y con la sartén al máximo: el punto ahumado sale del contacto con el metal caliente.',
     ],
   },
   {
     id:'bibimbap', n:'Bibimbap fitness', cocina:'coreana', emoji:'🍲',
-    desc:'Bol coreano de arroz integral con ternera magra, verduras salteadas por separado y gochujang.',
+    desc:'Bol coreano de arroz integral con ternera magra, verduras salteadas por separado y salsa suave de soja y sésamo.',
     tiempo:35, dif:'Media', porciones:2, kcal:460, p:40, c:48, g:12, fuera:750,
-    obj:['volumen','mantenimiento'], prote:'ternera', tags:['alto en proteína','meal prep','picante'],
+    obj:['volumen','mantenimiento'], prote:'ternera', tags:['alto en proteína','meal prep'],
     ing:[
       {n:'Arroz integral', c:120, u:'g', g:'cer'},
       {n:'Ternera magra picada', c:300, u:'g', g:'prot'},
       {n:'Espinacas', c:150, u:'g', g:'verd'},
       {n:'Zanahoria', c:1, u:'ud', g:'verd'},
       {n:'Calabacín', c:1, u:'ud', g:'verd'},
-      {n:'Setas', c:100, u:'g', g:'verd'},
+      {n:'Champiñones', c:100, u:'g', g:'verd'},
       {n:'Brotes de soja', c:100, u:'g', g:'verd'},
       {n:'Huevo', c:2, u:'ud', g:'lact'},
-      {n:'Gochujang', c:30, u:'g', g:'desp'},
+      {n:'Salsa hoisin', c:25, u:'g', g:'desp'},
       {n:'Salsa de soja baja en sodio', c:25, u:'ml', g:'desp'},
       {n:'Aceite de sésamo', c:8, u:'ml', g:'desp'},
       {n:'Ajo', c:2, u:'dientes', g:'verd'},
@@ -1197,18 +1210,18 @@ const RECETAS = [
       'Cuece el arroz integral. Mientras, saltea la carne con ajo y la mitad de la soja hasta que se dore.',
       'Saltea cada verdura por separado 2 minutos con una gota de aceite de sésamo y una pizca de sal. Sí, por separado: es lo que hace el plato.',
       'Escalda las espinacas 30 segundos, escúrrelas apretando y alíñalas con ajo y sésamo.',
-      'Fríe los huevos a la plancha con la yema líquida.',
-      'Monta el bol: arroz al fondo, montoncitos de verdura y carne alrededor, huevo en el centro y gochujang al gusto. Se mezcla todo antes de comer.',
+      'Mezcla el hoisin con el resto de la soja y unas gotas de aceite de sésamo: esa es la salsa, dulce y sin picante.',
+      'Fríe los huevos con la yema líquida y monta el bol: arroz al fondo, montoncitos de verdura y carne alrededor, huevo en el centro y la salsa al gusto. Se mezcla todo antes de comer.',
     ],
     tips:[
-      'El gochujang lleva algo de azúcar: 15 g por ración son unas 30 kcal, no te pases de la raya.',
+      'El bibimbap tradicional se sirve con gochujang, que pica: la salsa de hoisin y soja cumple el mismo papel sin nada de chile.',
       'Es la mejor receta de meal prep del recetario: monta los táperes fríos y añade el huevo al momento.',
       'Con arroz de coliflor en la mitad del arroz bajas unas 120 kcal sin perder volumen de plato.',
     ],
   },
   {
     id:'bulgogi', n:'Bulgogi de ternera', cocina:'coreana', emoji:'🥩',
-    desc:'Ternera marinada en pera y soja, hecha a fuego fuerte y servida en hojas de lechuga.',
+    desc:'Ternera marinada en pera y soja, hecha a fuego fuerte y servida en hojas de lechuga. Dulce, no picante.',
     tiempo:25, dif:'Fácil', porciones:2, kcal:400, p:42, c:20, g:16, fuera:720,
     obj:['definicion','mantenimiento'], prote:'ternera', tags:['alto en proteína','bajo en carbos'],
     ing:[
@@ -1219,7 +1232,7 @@ const RECETAS = [
       {n:'Jengibre fresco', c:6, u:'g', g:'verd'},
       {n:'Aceite de sésamo', c:8, u:'ml', g:'desp'},
       {n:'Eritritol o edulcorante', c:10, u:'g', g:'desp'},
-      {n:'Cebolla', c:100, u:'g', g:'verd'},
+      {n:'Cebolla', c:120, u:'g', g:'verd'},
       {n:'Cebolleta', c:2, u:'ud', g:'verd'},
       {n:'Hojas de lechuga', c:6, u:'ud', g:'verd'},
       {n:'Sésamo tostado', c:5, u:'g', g:'desp'},
@@ -1234,12 +1247,12 @@ const RECETAS = [
     tips:[
       'No marines más de 4 horas: la pera puede dejar la carne con textura harinosa.',
       'En hoja de lechuga en vez de con arroz, la comida entera se queda en 400 kcal.',
-      'Vale igual con lomo de cerdo o con contramuslo de pollo.',
+      'Vale igual con contramuslo de pollo o con pavo.',
     ],
   },
   {
     id:'butter-chicken', n:'Butter chicken proteico', cocina:'india', emoji:'🍛',
-    desc:'La cremosidad viene del yogur griego y la leche evaporada, no de la nata. 45 g de proteína.',
+    desc:'Cremoso y especiado pero sin picante: la untuosidad viene del yogur griego y la leche evaporada, no de la nata.',
     tiempo:35, dif:'Media', porciones:3, kcal:420, p:45, c:18, g:18, fuera:850,
     obj:['mantenimiento','volumen'], prote:'pollo', tags:['alto en proteína','reconfortante','meal prep'],
     ing:[
@@ -1265,9 +1278,9 @@ const RECETAS = [
       'Añade la leche evaporada, el resto del yogur fuera del fuego (para que no corte) y el pollo. Calienta 3 minutos sin hervir.',
     ],
     tips:[
+      'Usa pimentón dulce, nunca picante: da el color rojo sin que pique nada.',
       'La receta original lleva 200 ml de nata y 60 g de mantequilla: ahí están las 430 kcal de diferencia.',
       'El yogur siempre fuera del fuego o se corta y arruina la textura.',
-      'Con 60 g de arroz basmati crudo por persona tienes la comida completa en unas 620 kcal.',
     ],
   },
   {
@@ -1298,41 +1311,40 @@ const RECETAS = [
     ],
     tips:[
       'Espesa al enfriar: guarda un poco de agua caliente para aflojarla al recalentar.',
-      'Un tadka final (comino y chile fritos 30 segundos en una cucharadita de aceite) la transforma.',
+      'Un tadka final (comino y semillas de mostaza fritos 30 segundos en una cucharadita de aceite) la transforma, y no pica.',
       'Sale a menos de 1,50 € la ración y se congela sin problema.',
     ],
   },
   {
-    id:'burrito-pastor', n:'Burrito bowl al pastor', cocina:'mexicana', emoji:'🌮',
-    desc:'Lomo de cerdo marinado en achiote y piña, servido en bol con arroz, frijoles y crema de yogur.',
-    tiempo:30, dif:'Media', porciones:2, kcal:480, p:42, c:45, g:13, fuera:900,
-    obj:['volumen','mantenimiento'], prote:'cerdo', tags:['alto en proteína','meal prep','picante'],
+    id:'burrito-pollo-lima', n:'Burrito bowl de pollo a la lima', cocina:'mexicana', emoji:'🌯',
+    desc:'Pollo marinado en lima, ajo y comino con arroz, frijoles y crema de yogur. Sabroso sin nada de chile.',
+    tiempo:30, dif:'Fácil', porciones:2, kcal:460, p:44, c:45, g:11, fuera:880,
+    obj:['volumen','mantenimiento'], prote:'pollo', tags:['alto en proteína','meal prep'],
     ing:[
-      {n:'Lomo de cerdo', c:400, u:'g', g:'prot'},
-      {n:'Piña natural', c:150, u:'g', g:'verd'},
-      {n:'Pimentón o achiote', c:8, u:'g', g:'otro'},
-      {n:'Chile chipotle en adobo', c:15, u:'g', g:'desp'},
+      {n:'Pechuga de pollo', c:400, u:'g', g:'prot'},
+      {n:'Lima', c:2, u:'ud', g:'verd'},
+      {n:'Ajo', c:3, u:'dientes', g:'verd'},
       {n:'Comino molido', c:3, u:'g', g:'otro'},
       {n:'Orégano seco', c:2, u:'g', g:'otro'},
-      {n:'Ajo', c:3, u:'dientes', g:'verd'},
-      {n:'Vinagre de manzana', c:20, u:'ml', g:'desp'},
+      {n:'Pimentón dulce', c:6, u:'g', g:'otro'},
       {n:'Arroz integral', c:100, u:'g', g:'cer'},
       {n:'Frijoles negros cocidos', c:150, u:'g', g:'cer'},
+      {n:'Maíz dulce', c:80, u:'g', g:'verd'},
       {n:'Lechuga', c:100, u:'g', g:'verd'},
       {n:'Tomate', c:1, u:'ud', g:'verd'},
+      {n:'Aguacate', c:60, u:'g', g:'verd'},
       {n:'Cilantro fresco', c:10, u:'g', g:'verd'},
-      {n:'Lima', c:1, u:'ud', g:'verd'},
       {n:'Yogur griego 0%', c:60, u:'g', g:'lact'},
     ],
     pasos:[
-      'Tritura chipotle, ajo, pimentón, comino, orégano, vinagre y 50 g de la piña: ese es tu adobo al pastor.',
-      'Corta el lomo en filetes finos y marina mínimo 30 minutos (mejor de un día para otro).',
-      'Cuece el arroz y calienta los frijoles con un poco de comino.',
-      'Plancha la carne a fuego fuerte 2 minutos por lado y córtala en tiras. Asa el resto de la piña en la misma plancha.',
-      'Monta el bol con arroz, frijoles, carne, piña, lechuga, tomate, cilantro, lima y el yogur griego como crema.',
+      'Marina el pollo en tiras con el zumo de una lima, el ajo picado, el comino, el orégano y el pimentón, 20 minutos.',
+      'Cuece el arroz integral con un poco de cilantro y la ralladura de la otra lima.',
+      'Calienta los frijoles con una pizca de comino y tuesta el maíz en la sartén hasta que tenga puntos dorados.',
+      'Plancha el pollo a fuego fuerte 3 minutos por lado, sin moverlo, para que coja costra.',
+      'Monta el bol con arroz, frijoles, pollo, maíz, lechuga, tomate, aguacate, cilantro, el yogur griego como crema y el zumo de la lima restante.',
     ],
     tips:[
-      'El lomo tiene una cuarta parte de la grasa de la panceta que se usa en el trompo tradicional.',
+      'El pimentón dulce da el color y el sabor ahumado que normalmente pone el chipotle, sin nada de picante.',
       'El yogur griego 0% sustituye a la crema agria: 60 g son 35 kcal en vez de 120.',
       'Con tortillas de maíz en vez de bol tienes tacos: 2 tortillas suman unas 120 kcal.',
     ],
@@ -1355,14 +1367,13 @@ const RECETAS = [
       {n:'Brotes de soja', c:100, u:'g', g:'verd'},
       {n:'Cilantro y albahaca', c:15, u:'g', g:'verd'},
       {n:'Lima', c:1, u:'ud', g:'verd'},
-      {n:'Chile fresco', c:1, u:'ud', g:'verd'},
     ],
     pasos:[
       'Tuesta la cebolla partida por la mitad y el jengibre en una sartén seca hasta que se chamusquen: es el alma del caldo.',
       'Tuesta también anís, canela y clavo 30 segundos, hasta que perfumen.',
       'Hierve el caldo con todo lo tostado 25 minutos a fuego bajo y cuélalo. Añade la salsa de pescado.',
       'Hidrata los fideos y corta la ternera en láminas muy finas (congelada 20 minutos se corta sola).',
-      'Monta el bol con fideos y carne cruda, y vierte el caldo hirviendo encima: se cocina sola en la mesa. Acompaña con brotes, hierbas, lima y chile.',
+      'Monta el bol con fideos y carne cruda, y vierte el caldo hirviendo encima: se cocina sola en la mesa. Acompaña con brotes, hierbas y lima.',
     ],
     tips:[
       'El caldo tiene que estar hirviendo de verdad al servir, o la carne se queda cruda y gris.',
@@ -1373,14 +1384,14 @@ const RECETAS = [
 ];
 
 const DESPENSA = [
-  {n:'Salsa de soja baja en sodio', d:'La base salada de casi todo. La versión baja en sodio te deja usar más cantidad sin pasarte de sal.', porque:'En 18 de las 24 recetas'},
+  {n:'Salsa de soja baja en sodio', d:'La base salada de casi todo. La versión baja en sodio te deja usar más cantidad sin pasarte de sal.', porque:'En 19 de las 24 recetas'},
   {n:'Vinagre de arroz', d:'Suave y ligeramente dulce. Levanta salsas y aliños sin aportar una sola caloría.', porque:'El "no sé qué le falta" de tus salteados'},
   {n:'Aceite de sésamo tostado', d:'Muy potente: media cucharadita perfuma un plato entero. Siempre al final, nunca para freír.', porque:'5 ml = 45 kcal y todo el aroma'},
   {n:'Salsa de ostras', d:'Da cuerpo y umami a los salteados con muy pocas calorías por cucharada.', porque:'Lo que hace que sepa a wok de restaurante'},
-  {n:'Pasta de curry (verde o roja)', d:'Un bote resuelve cenas de 20 minutos durante meses. Fríela siempre antes de mojar.', porque:'Curry tailandés en tiempo récord'},
-  {n:'Gochujang', d:'Pasta coreana de chile fermentado. Pica, es dulce y salada a la vez.', porque:'Bibimbap, marinados y salsas'},
+  {n:'Salsa hoisin', d:'Dulce y espesa, tipo barbacoa china. No pica nada y da profundidad a salteados y marinados.', porque:'Sustituye al gochujang y a las pastas picantes'},
+  {n:'Vino de arroz Shaoxing', d:'Un chorro al saltear quita el olor fuerte del pescado o la carne y añade aroma. Se evapora el alcohol.', porque:'El paso invisible de los salteados'},
   {n:'Maicena', d:'Liga salsas sin grasa y hace el rebozado crujiente al horno. Cuesta céntimos.', porque:'Sustituye a la fritura'},
-  {n:'Pimienta blanca y de Sichuan', d:'La blanca es el sabor característico del chino; la de Sichuan adormece la lengua.', porque:'La diferencia entre "casero" y "de restaurante"'},
+  {n:'Pimienta blanca', d:'Aromática y terrosa, es el sabor característico del chino. Aromatiza sin picar.', porque:'La diferencia entre "casero" y "de restaurante"'},
 ];
 </script>
 
@@ -1475,7 +1486,7 @@ const DESPENSA = [
     const enPlan = estado.plan.some(x => x.id === r.id);
     const c = COCINAS[r.cocina];
     const etiquetas = r.tags.slice(0, 3).map(t => {
-      const clase = t === 'picante' ? ' picante' : (t === 'vegetariana' ? ' veg' : '');
+      const clase = t === 'vegetariana' ? ' veg' : '';
       return `<span class="etiqueta${clase}">${t}</span>`;
     }).join('');
 

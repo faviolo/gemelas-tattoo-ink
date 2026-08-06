@@ -15,6 +15,8 @@ recetas fitness de comida que normalmente se pide fuera (china, japonesa, tailan
 coreana, india, mexicana y vietnamita).
 
 - 24 recetas con macros por ración y comparativa de calorías frente al take away.
+- **Sin cerdo y sin picante**: ninguna receta lleva carne de cerdo, chile, guindilla ni
+  pastas picantes (gochujang, doubanjiang, chipotle, pasta de curry).
 - Filtros por cocina, objetivo (definición / volumen / mantenimiento), tiempo y búsqueda
   por ingrediente; orden por proteína, calorías, tiempo o ahorro.
 - Ficha con ingredientes que se reescalan según las raciones, pasos y trucos.
